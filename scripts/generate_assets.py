@@ -59,24 +59,24 @@ THEMES = {
 # Each entry: (display_label, file_for_light, file_for_dark_or_None)
 STACK_ROWS = [
     [
-        ("Python", "python.svg", None),
-        ("QGIS", "qgis.svg", None),
-        ("PostgreSQL", "postgresql.svg", None),
-        ("ArcGIS Pro", "arcgis-pro.svg", None),
-        ("GeoServer", "geoserver.png", None),
-        ("FME", "fme.png", None),
-        ("Git", "git.svg", None),
-        ("GitHub Actions", "githubactions.svg", None),
-    ],
-    [
         ("Pix4D", "pix4d.svg", None),
         ("Metashape", "metashape.svg", None),
+        ("ArcGIS Pro", "arcgis-pro.svg", None),
+        ("QGIS", "qgis.svg", None),
         ("RealityScan", "realityscan-light.png", "realityscan-dark.png"),
-        ("RIEGL", "riegl.png", None),
-        ("TerraSolid", "terrasolid.png", None),
         ("CloudCompare", "cloudcompare.png", None),
-        ("Leica Infinity", "leica.svg", None),
+        ("TerraSolid", "terrasolid.png", None),
+        ("Leica Infinity", "leica-infinity.png", None),
+    ],
+    [
+        ("Python", "python.svg", None),
+        ("PostgreSQL", "postgresql.svg", None),
+        ("GeoServer", "geoserver.png", None),
+        ("FME", "fme.png", None),
+        ("RIEGL", "riegl.png", None),
         ("POSPac", "pospac.png", None),
+        ("Git", "git.svg", None),
+        ("GitHub Actions", "githubactions.svg", None),
     ],
 ]
 

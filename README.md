@@ -18,9 +18,9 @@ I'm **Mustafa Mohammedain**, a Geomatics Specialist in Muscat, Oman, focused on 
 
 <p align="left">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg?v=2" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg?v=2" />
-    <img alt="Core Geomatics & Geospatial Stack" src="./assets/stack-light.svg?v=2" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg?v=3" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg?v=3" />
+    <img alt="Core Geomatics & Geospatial Stack" src="./assets/stack-light.svg?v=3" width="100%" />
   </picture>
 </p>
 
