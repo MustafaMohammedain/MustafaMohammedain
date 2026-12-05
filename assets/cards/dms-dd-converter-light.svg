@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="146" viewBox="0 0 420 146" role="img" aria-label="dms-dd-converter">
+  <rect x="0.5" y="0.5" width="419" height="145" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1"/>
+  <g transform="translate(20, 19)" fill="none" stroke="#0d9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="8.5"/><path d="M10.5 2 V19 M2 10.5 H19"/><circle cx="10.5" cy="10.5" r="2.8" fill="none"/></g>
+  <text x="50" y="35" fill="#0f766e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600">dms-dd-converter</text>
+  <rect x="305" y="18" width="97" height="22" rx="11" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+  <text x="353.5" y="33" text-anchor="middle" fill="#57606a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500">Desktop App</text>
+  <text x="20" y="68" fill="#656d76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Offline Windows app for exact DMS, DDM &amp; Decimal Degrees</text>
+  <text x="20" y="87" fill="#656d76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">conversion with map preview and CSV / KML / GeoJSON export.</text>
+  <circle cx="25" cy="121" r="5" fill="#3572A5"/>
+  <text x="35" y="125" fill="#656d76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">Python</text>
+  <text x="100" y="125" fill="#656d76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">·  Geodesy</text>
+  <text x="175" y="125" fill="#656d76" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12">·  MIT</text>
+</svg>
