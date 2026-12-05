@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="140" viewBox="0 0 400 140" fill="none" role="img" aria-label="aerial-survey-flight-planner">
+  <rect x="0.5" y="0.5" width="399" height="139" rx="12" stroke="#e1e4e8" stroke-width="1" fill="none"/>
+  <g transform="translate(22, 18) scale(0.36)"><path d="M31 10 H15 Q10.5 10 9.8 14.4 L6.8 49.4 Q6.4 54 11 54.5 L47.5 55.5 Q52 55.6 52.6 51.2 L54 37.5" fill="none" stroke="#b6c0cb" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.5 45.5 H31 A6.5 6.5 0 0 0 31 32.5 H22 A6.5 6.5 0 0 1 22 19.5 H27.5" fill="none" stroke="#fa1228" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17.5" cy="45.5" r="3.9" fill="#fa1228"/><path d="M61 19.5 C61 17.6 58 16.8 53 16.8 L44.5 6.2 H40.5 L44.7 16.8 H38.5 L35.4 12.7 H32.8 L35 19.5 L32.8 26.3 H35.4 L38.5 22.2 H44.7 L40.5 32.8 H44.5 L53 22.2 C58 22.2 61 21.4 61 19.5 Z" fill="#fa1228" stroke="#fa1228" stroke-width="1" stroke-linejoin="round"/></g>
+  <text x="54" y="35" fill="#0d9488" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, Helvetica, Arial, sans-serif" font-size="17" font-weight="600">aerial-survey-flight-planner</text>
+  <text x="24" y="67" fill="#416368" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, Helvetica, Arial, sans-serif" font-size="13" font-weight="400">Split UAV survey AOIs into compact flight blocks</text>
+  <text x="24" y="86" fill="#416368" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, Helvetica, Arial, sans-serif" font-size="13" font-weight="400">with GCPs, QC, D-RTK bases &amp; DJI Pilot 2 KML.</text>
+  <circle cx="29" cy="117" r="5.2" fill="#3572A5"/>
+  <text x="41" y="121" fill="#57606a" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, Helvetica, Arial, sans-serif" font-size="12" font-weight="500">Python</text>
+  <rect x="98" y="106.5" width="88" height="20" rx="10" fill="#f6f8fa" stroke="#d8dee4" stroke-width="1"/>
+  <text x="142.0" y="120.5" text-anchor="middle" fill="#57606a" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, Helvetica, Arial, sans-serif" font-size="11" font-weight="500">Desktop App</text>
+  <rect x="194" y="106.5" width="56" height="20" rx="10" fill="#f6f8fa" stroke="#d8dee4" stroke-width="1"/>
+  <text x="222.0" y="120.5" text-anchor="middle" fill="#57606a" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, Helvetica, Arial, sans-serif" font-size="11" font-weight="500">MIT</text>
+</svg>
