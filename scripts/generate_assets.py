@@ -3,8 +3,11 @@
 Usage:
     python scripts/generate_assets.py
 
-Edit ``STACK_ROWS`` or ``CARDS`` below and re-run whenever you add a new
-repository or update your tool stack.
+Produces:
+- ``assets/stack-{light,dark}.svg``: compact 2x8 icon-tile grid (skillicons-style)
+  with recognizable vector logos for Geomatics, GIS, Photogrammetry & LiDAR tools.
+- ``assets/cards/<slug>-{light,dark}.svg``: crisp 400x140 transparent-fill cards
+  with rx=12 corners and tight typography inspired by modern minimalist GitHub cards.
 """
 
 from html import escape
@@ -15,92 +18,265 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS_DIR = os.path.join(ROOT, "assets")
 CARDS_DIR = os.path.join(ASSETS_DIR, "cards")
 
-FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+FONT = "'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, Helvetica, Arial, sans-serif"
 
 THEMES = {
     "light": {
-        "bg": "#ffffff",
         "tile_bg": "#f6f8fa",
-        "border": "#d0d7de",
-        "title": "#0f766e",
-        "text": "#1f2328",
-        "muted": "#656d76",
-        "pill_bg": "#f6f8fa",
-        "pill_text": "#57606a",
+        "border": "#e1e4e8",
+        "tile_border": "#d8dee4",
+        "title": "#0d9488",
+        "desc": "#416368",
+        "muted": "#57606a",
+        "label": "#334155",
         "accent": "#0d9488",
-        "icon_frame": "#64748b",
+        "icon_muted": "#64748b",
     },
     "dark": {
-        "bg": "#0d1117",
         "tile_bg": "#161b22",
         "border": "#30363d",
+        "tile_border": "#30363d",
         "title": "#2dd4bf",
-        "text": "#e6edf3",
+        "desc": "#94a3b8",
         "muted": "#8b949e",
-        "pill_bg": "#161b22",
-        "pill_text": "#8b949e",
+        "label": "#cbd5e1",
         "accent": "#14b8a6",
-        "icon_frame": "#94a3b8",
+        "icon_muted": "#94a3b8",
     },
 }
 
-# 3 balanced rows x 5 tools = 15 authentic tools from CV (label, dot color)
+
+# ---------------------------------------------------------------------------
+# Compact 32x32 Vector Logos for the Core Stack (2 rows x 8 = 16 tools)
+# ---------------------------------------------------------------------------
+
+def _logo_python(_t):
+    return (
+        '<g transform="translate(0,0)">'
+        '<path d="M15.8 3C11.2 3 11.5 5 11.5 5v3.2h5.9v1H9.2S6 8.8 6 13.5c0 4.6 2.8 4.4 2.8 4.4h1.7v-2.1s-.1-2.8 2.8-2.8h4.8s2.7 0 2.7-2.6V5.7S21.2 3 15.8 3Zm-2.6 1.6a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Z" fill="#3776AB"/>'
+        '<path d="M16.2 29c4.6 0 4.3-2 4.3-2v-3.2h-5.9v-1h8.2S26 23.2 26 18.5c0-4.6-2.8-4.4-2.8-4.4h-1.7v2.1s.1 2.8-2.8 2.8h-4.8s-2.7 0-2.7 2.6v4.7S10.8 29 16.2 29Zm2.6-1.6a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2Z" fill="#FFD43B"/>'
+        "</g>"
+    )
+
+
+def _logo_qgis(_t):
+    return (
+        "<g>"
+        '<path d="M16 4.5a11.5 11.5 0 1 0 7.1 20.5l-3.2-3.2a6.9 6.9 0 1 1 2.2-2.2l3.2 3.2A11.5 11.5 0 0 0 16 4.5Z" fill="#589632"/>'
+        '<path d="M16.5 16.5 L28 28 L23 28 L14.5 19.5 Z" fill="#93B023"/>'
+        '<path d="M14.5 14.5 L21 21 L18 24 L14.5 14.5 Z" fill="#EE7913"/>'
+        "</g>"
+    )
+
+
+def _logo_postgis(_t):
+    return (
+        "<g>"
+        '<circle cx="16" cy="15.5" r="10.5" fill="none" stroke="#336791" stroke-width="2.2"/>'
+        '<ellipse cx="16" cy="15.5" rx="5.2" ry="10.5" fill="none" stroke="#336791" stroke-width="1.6"/>'
+        '<path d="M6.2 12.2 H25.8 M6.2 18.8 H25.8" stroke="#336791" stroke-width="1.6"/>'
+        '<path d="M21 20.5 C25 21 27 24 25.5 27.5 C24.3 25 22.8 24.5 21 24.5" fill="none" stroke="#0D9488" stroke-width="2.4" stroke-linecap="round"/>'
+        "</g>"
+    )
+
+
+def _logo_arcgis(_t):
+    return (
+        "<g>"
+        '<circle cx="16" cy="16" r="11" fill="#0079C1"/>'
+        '<path d="M6.5 12.5 Q16 8 25.5 12.5 Q18 18 6.5 12.5 Z" fill="#38BDF8" opacity="0.85"/>'
+        '<path d="M7 19.5 Q16 14 25 19.5 Q16 25 7 19.5 Z" fill="#0284C7"/>'
+        '<path d="M16 5 L23 16 L16 27 L9 16 Z" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>'
+        "</g>"
+    )
+
+
+def _logo_geoserver(_t):
+    return (
+        "<g>"
+        '<circle cx="16" cy="16" r="10.5" fill="#0284C7" opacity="0.16" stroke="#0284C7" stroke-width="2"/>'
+        '<path d="M7.5 13 L16 8.5 L24.5 13 L16 17.5 Z" fill="#0D9488"/>'
+        '<path d="M7.5 17.5 L16 22 L24.5 17.5" fill="none" stroke="#0284C7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
+        '<path d="M7.5 21.5 L16 26 L24.5 21.5" fill="none" stroke="#0284C7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>'
+        "</g>"
+    )
+
+
+def _logo_fme(_t):
+    return (
+        "<g>"
+        '<rect x="5" y="5" width="22" height="22" rx="5" fill="#F59E0B" opacity="0.18" stroke="#F59E0B" stroke-width="2"/>'
+        '<path d="M10 11 H22 M10 16 H18 M10 21 H22" stroke="#D97706" stroke-width="2.4" stroke-linecap="round"/>'
+        '<circle cx="21.5" cy="16" r="2.2" fill="#0D9488"/>'
+        "</g>"
+    )
+
+
+def _logo_git(_t):
+    return (
+        "<g>"
+        '<rect x="6.5" y="6.5" width="19" height="19" rx="3.2" transform="rotate(45 16 16)" fill="#F05032"/>'
+        '<path d="M12.5 11.5 L19.5 18.5 M16 15 V21.5" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round"/>'
+        '<circle cx="16" cy="14.5" r="2" fill="#ffffff"/>'
+        '<circle cx="19.5" cy="18.5" r="2" fill="#ffffff"/>'
+        '<circle cx="16" cy="21.5" r="2" fill="#ffffff"/>'
+        "</g>"
+    )
+
+
+def _logo_actions(_t):
+    return (
+        "<g>"
+        '<circle cx="16" cy="16" r="10.5" fill="#2088FF" opacity="0.16" stroke="#2088FF" stroke-width="2"/>'
+        '<polygon points="13.5,11 22,16 13.5,21" fill="#2088FF"/>'
+        "</g>"
+    )
+
+
+def _logo_pix4d(_t):
+    return (
+        "<g>"
+        '<rect x="5.5" y="5.5" width="9" height="9" rx="2" fill="#0D9488"/>'
+        '<rect x="17.5" y="5.5" width="9" height="9" rx="2" fill="#14B8A6"/>'
+        '<rect x="5.5" y="17.5" width="9" height="9" rx="2" fill="#0F766E"/>'
+        '<rect x="17.5" y="17.5" width="9" height="9" rx="2" fill="none" stroke="#0D9488" stroke-width="2" stroke-dasharray="2.5 2"/>'
+        "</g>"
+    )
+
+
+def _logo_metashape(_t):
+    return (
+        "<g>"
+        '<polygon points="16,4.5 26.5,10.5 26.5,21.5 16,27.5 5.5,21.5 5.5,10.5" fill="#2563EB" opacity="0.15" stroke="#2563EB" stroke-width="1.9" stroke-linejoin="round"/>'
+        '<path d="M16 4.5 V27.5 M5.5 10.5 L26.5 21.5 M26.5 10.5 L5.5 21.5" stroke="#2563EB" stroke-width="1.4" opacity="0.85"/>'
+        '<circle cx="16" cy="16" r="2.6" fill="#0D9488"/>'
+        "</g>"
+    )
+
+
+def _logo_realityscan(_t):
+    return (
+        "<g>"
+        '<polygon points="16,5 26.5,24.5 5.5,24.5" fill="none" stroke="#0D9488" stroke-width="2.1" stroke-linejoin="round"/>'
+        '<polygon points="16,11.5 21.5,22 10.5,22" fill="#0D9488" opacity="0.28"/>'
+        '<circle cx="16" cy="5" r="2" fill="#14B8A6"/>'
+        '<circle cx="26.5" cy="24.5" r="2" fill="#14B8A6"/>'
+        '<circle cx="5.5" cy="24.5" r="2" fill="#14B8A6"/>'
+        "</g>"
+    )
+
+
+def _logo_riegl(_t):
+    return (
+        "<g>"
+        '<path d="M16 6 L6.5 24 M16 6 L11.5 25.5 M16 6 L16 26 M16 6 L20.5 25.5 M16 6 L25.5 24" stroke="#E11D48" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>'
+        '<circle cx="16" cy="6.5" r="2.8" fill="#E11D48"/>'
+        '<path d="M6 25 Q16 21 26 25" fill="none" stroke="#0D9488" stroke-width="2.2" stroke-linecap="round"/>'
+        "</g>"
+    )
+
+
+def _logo_terrasolid(_t):
+    return (
+        "<g>"
+        '<path d="M5 23 L12 11 L17.5 18 L22 13 L27 23 Z" fill="#0D9488" opacity="0.22" stroke="#0D9488" stroke-width="2" stroke-linejoin="round"/>'
+        '<circle cx="12" cy="11" r="2" fill="#0D9488"/>'
+        '<circle cx="22" cy="13" r="2" fill="#0D9488"/>'
+        '<circle cx="17.5" cy="18" r="1.8" fill="#14B8A6"/>'
+        "</g>"
+    )
+
+
+def _logo_cloudcompare(_t):
+    return (
+        "<g>"
+        '<circle cx="12.5" cy="16" r="7.5" fill="#0284C7" opacity="0.2" stroke="#0284C7" stroke-width="2" stroke-dasharray="3 2.2"/>'
+        '<circle cx="19.5" cy="16" r="7.5" fill="#0D9488" opacity="0.2" stroke="#0D9488" stroke-width="2" stroke-dasharray="3 2.2"/>'
+        '<circle cx="16" cy="16" r="2.1" fill="#0D9488"/>'
+        "</g>"
+    )
+
+
+def _logo_leica(_t):
+    return (
+        "<g>"
+        '<circle cx="16" cy="16" r="10" fill="none" stroke="#DC2626" stroke-width="2"/>'
+        '<path d="M16 4.5 V10 M16 22 V27.5 M4.5 16 H10 M22 16 H27.5" stroke="#DC2626" stroke-width="2" stroke-linecap="round"/>'
+        '<circle cx="16" cy="16" r="2.8" fill="#DC2626"/>'
+        "</g>"
+    )
+
+
+def _logo_pospac(_t):
+    return (
+        "<g>"
+        '<path d="M5.5 23 C10 23 11 9 17 13 C21 15.5 22 9.5 26.5 8" fill="none" stroke="#0D9488" stroke-width="2.4" stroke-linecap="round"/>'
+        '<circle cx="6.5" cy="22.8" r="2.2" fill="#0284C7"/>'
+        '<circle cx="17" cy="13" r="2.2" fill="#0D9488"/>'
+        '<circle cx="26" cy="8.2" r="2.4" fill="#14B8A6"/>'
+        "</g>"
+    )
+
+
+# 2 crisp rows x 8 tools = 16 tools (no PyQGIS)
 STACK_ROWS = [
     [
-        ("Python", "#3776AB"),
-        ("QGIS", "#589632"),
-        ("PostGIS", "#336791"),
-        ("ArcGIS Pro", "#0079C1"),
-        ("GeoServer", "#2B90D9"),
+        ("Python", _logo_python),
+        ("QGIS", _logo_qgis),
+        ("PostGIS", _logo_postgis),
+        ("ArcGIS Pro", _logo_arcgis),
+        ("GeoServer", _logo_geoserver),
+        ("FME", _logo_fme),
+        ("Git", _logo_git),
+        ("Actions", _logo_actions),
     ],
     [
-        ("Pix4D", "#0D9488"),
-        ("Metashape", "#0D9488"),
-        ("RealityScan", "#0D9488"),
-        ("RIEGL LiDAR", "#0D9488"),
-        ("TerraSolid", "#0D9488"),
-    ],
-    [
-        ("CloudCompare", "#0284C7"),
-        ("Leica Infinity", "#0284C7"),
-        ("POSPac", "#0284C7"),
-        ("FME", "#F59E0B"),
-        ("Git & Actions", "#F05032"),
+        ("Pix4D", _logo_pix4d),
+        ("Metashape", _logo_metashape),
+        ("RealityScan", _logo_realityscan),
+        ("RIEGL", _logo_riegl),
+        ("TerraSolid", _logo_terrasolid),
+        ("CloudComp.", _logo_cloudcompare),
+        ("Leica GNSS", _logo_leica),
+        ("POSPac", _logo_pospac),
     ],
 ]
 
 
-def _icon_divide_polygon(t):
+# ---------------------------------------------------------------------------
+# Repo Card Icons (18x18) & Card Definitions (400x140 Yarroudh-grade)
+# ---------------------------------------------------------------------------
+
+def _card_icon_divide_polygon(t):
     return (
-        '<g transform="translate(20, 18) scale(0.36)">'
-        f'<g fill="none" stroke="{t["icon_frame"]}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">'
+        '<g transform="translate(22, 19) scale(0.32)">'
+        f'<g fill="none" stroke="{t["icon_muted"]}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">'
         '<path d="M9 24.5 L14.5 11.5 Q15.5 9.5 18 9.2 L25 8.5"/>'
         '<path d="M39.5 7.2 L47.5 6.5 Q49.8 6.4 50.8 8.6 L56 22.5"/>'
         '<path d="M55.5 39.5 L49.5 53.2 Q48.5 55.2 46.2 55.4 L39 55.8"/>'
         '<path d="M25 56.5 L16.8 57 Q14.5 57.1 13.5 54.8 L8.5 41"/>'
         "</g>"
-        '<line x1="32" y1="6.5" x2="32" y2="57.5" stroke="#fa1228" stroke-width="5" stroke-linecap="round"/>'
-        '<line x1="6.5" y1="32" x2="57.5" y2="31.5" stroke="#fa1228" stroke-width="5" stroke-linecap="round"/>'
+        '<line x1="32" y1="6.5" x2="32" y2="57.5" stroke="#fa1228" stroke-width="5.5" stroke-linecap="round"/>'
+        '<line x1="6.5" y1="32" x2="57.5" y2="31.5" stroke="#fa1228" stroke-width="5.5" stroke-linecap="round"/>'
         "</g>"
     )
 
 
-def _icon_raster_shifter(t):
+def _card_icon_raster_shifter(t):
     return (
-        f'<g transform="translate(20, 19)" fill="none" stroke="{t["accent"]}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
-        '<rect x="2" y="2" width="11" height="11" rx="1.8" opacity="0.45"/>'
-        '<rect x="8" y="8" width="11" height="11" rx="1.8"/>'
-        '<path d="M5 16 L8 16 M6.5 14.5 L8 16 L6.5 17.5" stroke-width="1.5"/>'
+        f'<g transform="translate(22, 20)" fill="none" stroke="{t["accent"]}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
+        '<rect x="1.5" y="1.5" width="10.5" height="10.5" rx="1.8" opacity="0.45"/>'
+        '<rect x="7" y="7" width="10.5" height="10.5" rx="1.8"/>'
         "</g>"
     )
 
 
-def _icon_dms_converter(t):
+def _card_icon_dms_converter(t):
     return (
-        f'<g transform="translate(20, 19)" fill="none" stroke="{t["accent"]}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
-        '<circle cx="10.5" cy="10.5" r="8.5"/>'
-        '<path d="M10.5 2 V19 M2 10.5 H19"/>'
-        '<circle cx="10.5" cy="10.5" r="2.8" fill="none"/>'
+        f'<g transform="translate(22, 20)" fill="none" stroke="{t["accent"]}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
+        '<circle cx="9.5" cy="9.5" r="8"/>'
+        '<path d="M9.5 1.5 V17.5 M1.5 9.5 H17.5"/>'
+        '<circle cx="9.5" cy="9.5" r="2.5"/>'
         "</g>"
     )
 
@@ -109,41 +285,38 @@ CARDS = [
     {
         "slug": "divide-polygon",
         "title": "divide-polygon",
-        "badge": "QGIS 3 & 4",
         "lines": [
-            "Equal-area 2D compact blocks & 1D parallel strips in QGIS.",
-            "Auto-angle, concave bend zones, holes & true ground areas.",
+            "Equal-area 2D compact blocks & 1D parallel strips",
+            "for QGIS 3 & 4 — auto-angle, zones & any CRS.",
         ],
         "lang": "Python",
         "lang_color": "#3572A5",
-        "tags": ["Zero Dependencies", "GPL-3.0"],
-        "icon": _icon_divide_polygon,
+        "meta": ["QGIS 3 & 4", "GPL-3.0"],
+        "icon": _card_icon_divide_polygon,
     },
     {
         "slug": "raster-shifter",
         "title": "raster-shifter",
-        "badge": "QGIS Plugin",
         "lines": [
-            "Shift rasters horizontally (X/Y) and apply constant vertical",
-            "offsets (Z) to single-band DEMs and elevation surfaces.",
+            "QGIS plugin to shift rasters horizontally (X/Y) and",
+            "apply constant vertical offsets (Z) to DEMs.",
         ],
         "lang": "Python",
         "lang_color": "#3572A5",
-        "tags": ["DEM / Raster", "GPL-2.0"],
-        "icon": _icon_raster_shifter,
+        "meta": ["QGIS Plugin", "GPL-2.0"],
+        "icon": _card_icon_raster_shifter,
     },
     {
         "slug": "dms-dd-converter",
         "title": "dms-dd-converter",
-        "badge": "Desktop App",
         "lines": [
-            "Offline Windows app for exact DMS, DDM & Decimal Degrees",
-            "conversion with map preview and CSV / KML / GeoJSON export.",
+            "Offline desktop app for exact DMS, DDM & Decimal",
+            "Degrees conversion with map & CSV/KML/GeoJSON.",
         ],
         "lang": "Python",
         "lang_color": "#3572A5",
-        "tags": ["Geodesy", "MIT"],
-        "icon": _icon_dms_converter,
+        "meta": ["Desktop App", "MIT"],
+        "icon": _card_icon_dms_converter,
     },
 ]
 
@@ -152,29 +325,33 @@ def render_stack_svg(theme_name):
     t = THEMES[theme_name]
     cols = max(len(r) for r in STACK_ROWS)
     rows = len(STACK_ROWS)
-    pad_x, pad_y = 2, 2
-    gap_x, gap_y = 10, 10
-    tile_w, tile_h = 158, 36
-    w = pad_x * 2 + cols * tile_w + (cols - 1) * gap_x
-    h = pad_y * 2 + rows * tile_h + (rows - 1) * gap_y
+    tile = 52
+    cell_w = 68
+    cell_h = 74
+    gap_x = 10
+    gap_y = 12
+    pad = 4
+    w = pad * 2 + cols * cell_w + (cols - 1) * gap_x
+    h = pad * 2 + rows * cell_h + (rows - 1) * gap_y
 
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Core Geomatics and Geospatial Stack">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none" role="img" aria-label="Core Geomatics and Geospatial Stack">',
     ]
     for r_idx, row in enumerate(STACK_ROWS):
-        y = pad_y + r_idx * (tile_h + gap_y)
-        for c_idx, (label, dot) in enumerate(row):
-            x = pad_x + c_idx * (tile_w + gap_x)
+        y = pad + r_idx * (cell_h + gap_y)
+        for c_idx, (label, logo_fn) in enumerate(row):
+            cx = pad + c_idx * (cell_w + gap_x)
+            tx = cx + (cell_w - tile) // 2
+            lx = tx + (tile - 32) // 2
+            ly = y + (tile - 32) // 2
             parts.append(
-                f'  <rect x="{x}" y="{y}" width="{tile_w}" height="{tile_h}" rx="8" '
-                f'fill="{t["tile_bg"]}" stroke="{t["border"]}" stroke-width="1"/>'
+                f'  <rect x="{tx + 0.5}" y="{y + 0.5}" width="{tile - 1}" height="{tile - 1}" rx="12" '
+                f'fill="{t["tile_bg"]}" stroke="{t["tile_border"]}" stroke-width="1"/>'
             )
+            parts.append(f'  <g transform="translate({lx}, {ly})">{logo_fn(t)}</g>')
             parts.append(
-                f'  <circle cx="{x + 16}" cy="{y + tile_h / 2:.1f}" r="4.2" fill="{dot}"/>'
-            )
-            parts.append(
-                f'  <text x="{x + 28}" y="{y + 22.5}" fill="{t["text"]}" '
-                f'font-family="{FONT}" font-size="13" font-weight="500">{escape(label)}</text>'
+                f'  <text x="{cx + cell_w / 2:.1f}" y="{y + tile + 16}" text-anchor="middle" '
+                f'fill="{t["label"]}" font-family="{FONT}" font-size="11" font-weight="500">{escape(label)}</text>'
             )
     parts.append("</svg>\n")
     return "\n".join(parts)
@@ -182,44 +359,38 @@ def render_stack_svg(theme_name):
 
 def render_card_svg(card, theme_name):
     t = THEMES[theme_name]
-    w, h = 420, 146
-    badge = card["badge"]
-    badge_w = max(72, len(badge) * 7 + 20)
-    badge_x = w - 18 - badge_w
+    w, h = 400, 140
 
-    meta_items = []
-    mx = 20
-    # Language dot + name
-    meta_items.append(f'  <circle cx="{mx + 5}" cy="121" r="5" fill="{card["lang_color"]}"/>')
-    meta_items.append(
-        f'  <text x="{mx + 15}" y="125" fill="{t["muted"]}" font-family="{FONT}" font-size="12">{escape(card["lang"])}</text>'
-    )
-    mx += 22 + len(card["lang"]) * 7 + 16
-    for tag in card["tags"]:
-        meta_items.append(
-            f'  <text x="{mx}" y="125" fill="{t["muted"]}" font-family="{FONT}" font-size="12">·  {escape(tag)}</text>'
+    lines_svg = [
+        f'  <text x="24" y="{66 + idx * 19}" fill="{t["desc"]}" font-family="{FONT}" font-size="13" font-weight="400">{escape(line)}</text>'
+        for idx, line in enumerate(card["lines"])
+    ]
+
+    # Tight, crisp bottom metadata row (no floating middots)
+    footer = [
+        f'  <circle cx="29" cy="117" r="5.2" fill="{card["lang_color"]}"/>',
+        f'  <text x="41" y="121" fill="{t["muted"]}" font-family="{FONT}" font-size="12" font-weight="500">{escape(card["lang"])}</text>',
+    ]
+    mx = 98
+    for tag in card["meta"]:
+        pw = max(56, int(len(tag) * 6.6) + 16)
+        footer.append(
+            f'  <rect x="{mx}" y="106.5" width="{pw}" height="20" rx="10" fill="{t["tile_bg"]}" stroke="{t["tile_border"]}" stroke-width="1"/>'
         )
-        mx += len(tag) * 7 + 26
-
-    lines_svg = []
-    for idx, line in enumerate(card["lines"]):
-        ly = 68 + idx * 19
-        lines_svg.append(
-            f'  <text x="20" y="{ly}" fill="{t["muted"]}" font-family="{FONT}" font-size="13">{escape(line)}</text>'
+        footer.append(
+            f'  <text x="{mx + pw / 2:.1f}" y="120.5" text-anchor="middle" fill="{t["muted"]}" font-family="{FONT}" font-size="11" font-weight="500">{escape(tag)}</text>'
         )
+        mx += pw + 8
 
-    svg = "\n".join([
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(card["title"])}">',
-        f'  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10" fill="{t["bg"]}" stroke="{t["border"]}" stroke-width="1"/>',
+    return "\n".join([
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none" role="img" aria-label="{escape(card["title"])}">',
+        f'  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="12" stroke="{t["border"]}" stroke-width="1" fill="none"/>',
         f'  {card["icon"](t)}',
-        f'  <text x="50" y="35" fill="{t["title"]}" font-family="{FONT}" font-size="16" font-weight="600">{escape(card["title"])}</text>',
-        f'  <rect x="{badge_x}" y="18" width="{badge_w}" height="22" rx="11" fill="{t["pill_bg"]}" stroke="{t["border"]}" stroke-width="1"/>',
-        f'  <text x="{badge_x + badge_w / 2:.1f}" y="33" text-anchor="middle" fill="{t["pill_text"]}" font-family="{FONT}" font-size="11.5" font-weight="500">{escape(badge)}</text>',
+        f'  <text x="50" y="35" fill="{t["title"]}" font-family="{FONT}" font-size="17" font-weight="600">{escape(card["title"])}</text>',
         *lines_svg,
-        *meta_items,
+        *footer,
         "</svg>\n",
     ])
-    return svg
 
 
 def main():
