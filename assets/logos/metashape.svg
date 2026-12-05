@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Faithful crisp vector trace of Agisoft Metashape's official icon -->
+  <defs>
+    <clipPath id="ms_clip"><rect x="4" y="4" width="56" height="56" rx="12"/></clipPath>
+    <linearGradient id="ms_blue" x1="18" y1="60" x2="60" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.55"/>
+      <stop offset="55%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="ms_green" x1="4" y1="26" x2="46" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22E564"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#ms_clip)">
+    <rect x="4" y="4" width="56" height="56" fill="#F8FAFC"/>
+    <path d="M18 46 C26 42, 36 45, 45 37 C51 32, 55 23, 60 22 V60 H18 Z" fill="url(#ms_blue)"/>
+    <path d="M4 27 C13 28, 16 40, 22 47 C27 52, 35 48, 41 53 C44 55, 46 58, 47 60 H4 Z" fill="url(#ms_green)"/>
+  </g>
+  <rect x="4.5" y="4.5" width="55" height="55" rx="11.5" stroke="#E2E8F0" stroke-width="1"/>
+</svg>

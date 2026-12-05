@@ -4,21 +4,24 @@ Usage:
     python scripts/generate_assets.py
 
 Produces:
-- ``assets/stack-{light,dark}.svg``: full-width 2x8 icon-tile grid (830px wide)
-  with brand-faithful vector logos and full, unabbreviated tool names.
+- ``assets/stack-{light,dark}.svg``: full-width 2x8 unboxed official logo grid
+  (830px wide) embedding crisp official SVGs & transparent PNGs from ``assets/logos/``.
 - ``assets/cta-linkedin.svg`` & ``assets/cta-qgis-{light,dark}.svg``:
-  primary LinkedIn button + compact understated secondary QGIS Plugins button.
+  dominant LinkedIn primary button + compact understated QGIS Plugins button.
 - ``assets/cards/<slug>-{light,dark}.svg``: crisp 400x140 transparent-fill cards
-  featuring each project's real vector icon.
-- ``assets/spacer.svg``: 1x1 transparent spacer for clean card gutters.
+  featuring each project's real ``icon.svg``.
+- ``assets/spacer.svg``: transparent spacer for clean card gutters.
 """
 
+import base64
 from html import escape
 import os
+import re
 import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS_DIR = os.path.join(ROOT, "assets")
+LOGOS_DIR = os.path.join(ASSETS_DIR, "logos")
 CARDS_DIR = os.path.join(ASSETS_DIR, "cards")
 
 FONT = "'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, Helvetica, Arial, sans-serif"
@@ -52,253 +55,112 @@ THEMES = {
     },
 }
 
-
-# ---------------------------------------------------------------------------
-# Brand-faithful 32x32 Vector Logos for the Core Stack (2 rows x 8 = 16 tools)
-# ---------------------------------------------------------------------------
-
-def _logo_python(_t):
-    return (
-        "<g>"
-        '<path d="M15.8 3C11.2 3 11.5 5 11.5 5v3.2h5.9v1H9.2S6 8.8 6 13.5c0 4.6 2.8 4.4 2.8 4.4h1.7v-2.1s-.1-2.8 2.8-2.8h4.8s2.7 0 2.7-2.6V5.7S21.2 3 15.8 3Zm-2.6 1.6a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Z" fill="#3776AB"/>'
-        '<path d="M16.2 29c4.6 0 4.3-2 4.3-2v-3.2h-5.9v-1h8.2S26 23.2 26 18.5c0-4.6-2.8-4.4-2.8-4.4h-1.7v2.1s.1 2.8-2.8 2.8h-4.8s-2.7 0-2.7 2.6v4.7S10.8 29 16.2 29Zm2.6-1.6a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2Z" fill="#FFD43B"/>'
-        "</g>"
-    )
-
-
-def _logo_qgis(_t):
-    return (
-        "<g>"
-        '<path d="M15.6 4.2a11.4 11.4 0 1 0 7.2 20.2l-3.3-3.3a6.7 6.7 0 1 1 2.1-2.1l3.3 3.3A11.4 11.4 0 0 0 15.6 4.2Z" fill="#589632"/>'
-        '<polygon points="15.2,15.2 28.2,28.2 23.2,28.2 15.2,20.2" fill="#93B023"/>'
-        '<polygon points="14.2,14.2 21.8,21.8 18.4,25.2 14.2,17.8" fill="#EE7913"/>'
-        "</g>"
-    )
-
-
-def _logo_postgis(_t):
-    # Iconic PostgreSQL / PostGIS blue elephant head
-    return (
-        "<g>"
-        '<path d="M21.8 6.5c-2-.7-4.1-.3-5.8.6-1.7-.9-3.9-1.3-5.9-.5-2.8 1.1-4.1 4.6-3.2 8.2.8 3.2 2.4 5.5 4.4 5.6.8 0 1.4-.4 1.7-1 .2 2.4.7 4.4 1.8 5.8.7.9 2.1 1.3 3.1.8.8-.4 1.2-1.4 1.2-2.6 0-.7-.1-1.3-.3-1.8 1.2.4 2.5.4 3.5-.1 2.1-1 3.4-4 3.3-7.6-.1-3.6-1.4-6.5-3.8-7.4Z" fill="#336791"/>'
-        '<path d="M11.6 10.2c-1.8.8-2.6 3.2-2.1 5.6.4 1.8 1.5 2.7 2.4 2.4.8-.3 1.1-1.5 1-3.1-.1-1.7-.4-3.7-1.3-4.9Z" fill="#ffffff" opacity="0.24"/>'
-        '<path d="M20.6 10.2c1.7.8 2.4 3.1 2 5.4-.3 1.7-1.3 2.5-2.1 2.2-.7-.3-1-1.4-.9-3 .1-1.7.3-3.5 1-4.6Z" fill="#ffffff" opacity="0.24"/>'
-        '<circle cx="14.2" cy="12.2" r="1.15" fill="#ffffff"/>'
-        '<circle cx="18.1" cy="12.2" r="1.15" fill="#ffffff"/>'
-        '<path d="M16.1 15.2v6.6c0 1.5.7 2.4 1.8 2.2.8-.2 1.2-.9 1.1-1.8" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round"/>'
-        '<path d="M13.2 17.8c-.3 1.2-.2 2.3.4 2.9M19.1 17.8c.3 1.2.2 2.3-.4 2.9" fill="none" stroke="#e2e8f0" stroke-width="1.3" stroke-linecap="round"/>'
-        "</g>"
-    )
-
-
-def _logo_arcgis(_t):
-    # Official ArcGIS Pro stacked isometric multi-color map layers icon
-    return (
-        "<g>"
-        '<polygon points="16,18.2 27.2,23.2 16,28.2 4.8,23.2" fill="#005E95"/>'
-        '<polygon points="16,13.6 27.2,18.6 16,23.6 4.8,18.6" fill="#007AC2"/>'
-        '<polygon points="16,9.0 27.2,14.0 16,19.0 4.8,14.0" fill="#E11D48" opacity="0.92"/>'
-        '<polygon points="16,4.2 27.2,9.2 16,14.2 4.8,9.2" fill="#F59E0B"/>'
-        '<polygon points="16,4.2 27.2,9.2 16,14.2 16,4.2" fill="#FBBF24" opacity="0.65"/>'
-        '<path d="M16 4.2 L27.2 9.2 L16 14.2 L4.8 9.2 Z" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="0.7"/>'
-        "</g>"
-    )
-
-
-def _logo_geoserver(_t):
-    # Official GeoServer circular globe with green/blue geographic arcs
-    return (
-        "<g>"
-        '<circle cx="16" cy="16" r="11" fill="#0092C8"/>'
-        '<path d="M7.5 11.5 Q16 7.5 24.5 11.5 Q22 18.5 16 20 Q10 18.5 7.5 11.5 Z" fill="#78BE20"/>'
-        '<path d="M11 21.5 Q16 18 21.5 21.5 Q18.5 26 16 26.5 Q13 26 11 21.5 Z" fill="#8CC63F" opacity="0.9"/>'
-        '<ellipse cx="16" cy="16" rx="5.3" ry="11" fill="none" stroke="#ffffff" stroke-width="1.3" opacity="0.85"/>'
-        '<path d="M5.4 16 H26.6 M7.2 11.2 H24.8 M7.2 20.8 H24.8" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.8"/>'
-        '<circle cx="16" cy="16" r="11" fill="none" stroke="#00739E" stroke-width="1.2"/>'
-        "</g>"
-    )
-
-
-def _logo_fme(_t):
-    # Safe Software FME colorful connected-dots integration mark
-    return (
-        "<g>"
-        '<path d="M9.5 10.5 L21.5 10.5 L15.5 21.5 Z" fill="none" stroke="#94a3b8" stroke-width="1.6" opacity="0.7"/>'
-        '<path d="M9.5 10.5 L22.5 21.5 M21.5 10.5 L9.5 21.5" stroke="#94a3b8" stroke-width="1.5" opacity="0.6"/>'
-        '<circle cx="9.5" cy="10.5" r="4.2" fill="#0095DA"/>'
-        '<circle cx="22.5" cy="10.5" r="4.2" fill="#8CC63F"/>'
-        '<circle cx="9.5" cy="21.5" r="4.2" fill="#F58220"/>'
-        '<circle cx="22.5" cy="21.5" r="4.2" fill="#FBB03B"/>'
-        '<circle cx="16" cy="16" r="2.6" fill="#00529B"/>'
-        "</g>"
-    )
-
-
-def _logo_git(_t):
-    return (
-        "<g>"
-        '<rect x="6.5" y="6.5" width="19" height="19" rx="3.2" transform="rotate(45 16 16)" fill="#F05032"/>'
-        '<path d="M12.5 11.5 L19.5 18.5 M16 15 V21.5" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round"/>'
-        '<circle cx="16" cy="14.5" r="2" fill="#ffffff"/>'
-        '<circle cx="19.5" cy="18.5" r="2" fill="#ffffff"/>'
-        '<circle cx="16" cy="21.5" r="2" fill="#ffffff"/>'
-        "</g>"
-    )
-
-
-def _logo_actions(_t):
-    return (
-        "<g>"
-        '<circle cx="16" cy="16" r="10.5" fill="#2088FF" opacity="0.16" stroke="#2088FF" stroke-width="2"/>'
-        '<polygon points="13.5,11 22,16 13.5,21" fill="#2088FF"/>'
-        '<circle cx="23.5" cy="8.5" r="2.1" fill="#2088FF"/>'
-        "</g>"
-    )
-
-
-def _logo_pix4d(_t):
-    # Official Pix4D hexagonal triangulation / Mobius loop in #084564 + #2AD463 + #00E676
-    return (
-        "<g>"
-        '<polygon points="16,3.5 26.8,9.8 26.8,22.2 16,28.5 5.2,22.2 5.2,9.8" fill="#084564"/>'
-        '<polygon points="16,6.8 24,11.5 16,16.2" fill="#2AD463"/>'
-        '<polygon points="24,11.5 24,20.5 16,16.2" fill="#00E676"/>'
-        '<polygon points="16,16.2 24,20.5 16,25.2" fill="#18A858"/>'
-        '<polygon points="16,16.2 16,25.2 8,20.5" fill="#0E6B94"/>'
-        '<polygon points="8,11.5 16,16.2 8,20.5" fill="#1789B5"/>'
-        '<polygon points="16,6.8 16,16.2 8,11.5" fill="#2AD463" opacity="0.72"/>'
-        '<polygon points="16,12.2 19.6,14.2 19.6,18.2 16,20.2 12.4,18.2 12.4,14.2" fill="#084564"/>'
-        "</g>"
-    )
-
-
-def _logo_metashape(_t):
-    # Official Agisoft Metashape multi-faceted low-poly 3D mesh sphere (#30D365 + #4E96DA)
-    return (
-        "<g>"
-        '<polygon points="16,4.2 25.8,9.8 16,13.4" fill="#30D365"/>'
-        '<polygon points="16,4.2 6.2,9.8 16,13.4" fill="#84E158"/>'
-        '<polygon points="25.8,9.8 25.8,21.6 16,13.4" fill="#4E96DA"/>'
-        '<polygon points="6.2,9.8 6.2,21.6 16,13.4" fill="#22B573"/>'
-        '<polygon points="16,13.4 25.8,21.6 16,27.8" fill="#1D64B8"/>'
-        '<polygon points="16,13.4 6.2,21.6 16,27.8" fill="#2D82C9"/>'
-        '<path d="M16 4.2 L25.8 9.8 L25.8 21.6 L16 27.8 L6.2 21.6 L6.2 9.8 Z M16 4.2 V27.8 M6.2 9.8 L16 13.4 L25.8 9.8 M6.2 21.6 L16 13.4 L25.8 21.6" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="0.75"/>'
-        "</g>"
-    )
-
-
-def _logo_realityscan(_t):
-    # Official RealityScan (Epic/Capturing Reality) dark-indigo badge + glowing cyan faceted 3D scan node
-    return (
-        "<g>"
-        '<rect x="4" y="4" width="24" height="24" rx="6" fill="#0F172A"/>'
-        '<polygon points="16,7.2 23.8,11.6 23.8,20.4 16,24.8 8.2,20.4 8.2,11.6" fill="none" stroke="#00D4FF" stroke-width="1.8" stroke-linejoin="round"/>'
-        '<path d="M16 7.2 V16 L23.8 20.4 M16 16 L8.2 20.4" stroke="#38BDF8" stroke-width="1.5" opacity="0.85"/>'
-        '<circle cx="16" cy="7.2" r="1.7" fill="#00F0FF"/>'
-        '<circle cx="23.8" cy="20.4" r="1.7" fill="#00F0FF"/>'
-        '<circle cx="8.2" cy="20.4" r="1.7" fill="#00F0FF"/>'
-        '<circle cx="16" cy="16" r="2.1" fill="#ffffff"/>'
-        "</g>"
-    )
-
-
-def _logo_riegl(_t):
-    # Official RIEGL crimson emblem (#C8102E) with bold R + laser scan sweep
-    return (
-        "<g>"
-        '<rect x="4" y="4" width="24" height="24" rx="6" fill="#C8102E"/>'
-        '<path d="M10.5 22.5 V9.5 H17.2 C19.8 9.5 21.2 10.9 21.2 13.2 C21.2 15.1 20.1 16.4 18.2 16.8 L21.8 22.5 H18.5 L15.4 17.2 H13.3 V22.5 Z M13.3 14.8 H16.8 C18 14.8 18.6 14.2 18.6 13.2 C18.6 12.2 18 11.7 16.8 11.7 H13.3 Z" fill="#ffffff"/>'
-        '<path d="M7.5 24.8 Q16 22.2 24.5 24.8" fill="none" stroke="#FCA5A5" stroke-width="1.4" stroke-linecap="round"/>'
-        "</g>"
-    )
-
-
-def _logo_terrasolid(_t):
-    # Official Terrasolid 3D terrain mesh & green/blue topographic block
-    return (
-        "<g>"
-        '<polygon points="16,5 27,10.5 16,16 5,10.5" fill="#16A34A"/>'
-        '<polygon points="5,10.5 16,16 16,27 5,21.5" fill="#0284C7"/>'
-        '<polygon points="27,10.5 16,16 16,27 27,21.5" fill="#0369A1"/>'
-        '<path d="M10.5 7.8 L21.5 13.2 M21.5 7.8 L10.5 13.2" stroke="#BBF7D0" stroke-width="1.2"/>'
-        '<path d="M8.5 16.5 L12.5 18.5 L16 16 M16 21.5 L21.5 18.8 L27 16" fill="none" stroke="#BAE6FD" stroke-width="1.1" opacity="0.85"/>'
-        "</g>"
-    )
-
-
-def _logo_cloudcompare(_t):
-    # Official CloudCompare 3D bounding cube with elevation-colored point cloud dots
-    return (
-        "<g>"
-        '<polygon points="16,4.5 26.5,10.2 26.5,21.8 16,27.5 5.5,21.8 5.5,10.2" fill="none" stroke="#64748B" stroke-width="1.5" stroke-linejoin="round"/>'
-        '<path d="M16 4.5 V16 L26.5 21.8 M16 16 L5.5 21.8" stroke="#94A3B8" stroke-width="1" stroke-dasharray="2 2"/>'
-        '<circle cx="16" cy="9.2" r="2.1" fill="#EF4444"/>'
-        '<circle cx="12.5" cy="11.5" r="2" fill="#F59E0B"/>'
-        '<circle cx="19.8" cy="12" r="2" fill="#FACC15"/>'
-        '<circle cx="15.8" cy="14.6" r="2.1" fill="#22C55E"/>'
-        '<circle cx="10.2" cy="15.8" r="1.9" fill="#14B8A6"/>'
-        '<circle cx="21.5" cy="16.4" r="1.9" fill="#06B6D4"/>'
-        '<circle cx="13.5" cy="19.4" r="2" fill="#0284C7"/>'
-        '<circle cx="18.6" cy="20.2" r="2" fill="#2563EB"/>'
-        '<circle cx="16" cy="23.2" r="1.8" fill="#1D4ED8"/>'
-        "</g>"
-    )
-
-
-def _logo_leica(_t):
-    # Official Leica Geosystems red medallion (#E2001A) with white italic script mark
-    return (
-        "<g>"
-        '<circle cx="16" cy="16" r="11.5" fill="#E2001A"/>'
-        '<text x="16" y="19.6" text-anchor="middle" fill="#ffffff" font-family="Georgia, \'Times New Roman\', serif" font-style="italic" font-weight="700" font-size="10.2">Leica</text>'
-        '<path d="M8.5 21.8 Q16 23.6 23.5 21.2" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" opacity="0.9"/>'
-        "</g>"
-    )
-
-
-def _logo_pospac(_t):
-    # Official Trimble / Applanix POSPac blue delta globe + inertial trajectory arc
-    return (
-        "<g>"
-        '<polygon points="16,4.5 27,25 5,25" fill="#005F9E" stroke="#005F9E" stroke-width="1.2" stroke-linejoin="round"/>'
-        '<path d="M9.2 21.2 Q16 14 22.8 18.8" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>'
-        '<path d="M11.8 16.2 Q16 11 20.5 14" fill="none" stroke="#38BDF8" stroke-width="1.7" stroke-linecap="round"/>'
-        '<circle cx="16" cy="10.5" r="1.8" fill="#ffffff"/>'
-        "</g>"
-    )
-
-
-# 2 crisp rows x 8 tools = 16 tools — all spelled out in full (no PyQGIS)
+# 2 balanced rows x 8 official logos — full names, unboxed directly on canvas
+# Each entry: (display_label, file_for_light, file_for_dark_or_None)
 STACK_ROWS = [
     [
-        ("Python", _logo_python),
-        ("QGIS", _logo_qgis),
-        ("PostGIS", _logo_postgis),
-        ("ArcGIS Pro", _logo_arcgis),
-        ("GeoServer", _logo_geoserver),
-        ("FME", _logo_fme),
-        ("Git", _logo_git),
-        ("GitHub Actions", _logo_actions),
+        ("Python", "python.svg", None),
+        ("QGIS", "qgis.svg", None),
+        ("PostgreSQL", "postgresql.svg", None),
+        ("ArcGIS Pro", "arcgis-pro.svg", None),
+        ("GeoServer", "geoserver.png", None),
+        ("FME", "fme.png", None),
+        ("Git", "git.svg", None),
+        ("GitHub Actions", "githubactions.svg", None),
     ],
     [
-        ("Pix4D", _logo_pix4d),
-        ("Metashape", _logo_metashape),
-        ("RealityScan", _logo_realityscan),
-        ("RIEGL", _logo_riegl),
-        ("TerraSolid", _logo_terrasolid),
-        ("CloudCompare", _logo_cloudcompare),
-        ("Leica Infinity", _logo_leica),
-        ("POSPac", _logo_pospac),
+        ("Pix4D", "pix4d.svg", None),
+        ("Metashape", "metashape.svg", None),
+        ("RealityScan", "realityscan-light.png", "realityscan-dark.png"),
+        ("RIEGL", "riegl.png", None),
+        ("TerraSolid", "terrasolid.png", None),
+        ("CloudCompare", "cloudcompare.png", None),
+        ("Leica Infinity", "leica.svg", None),
+        ("POSPac", "pospac.png", None),
     ],
 ]
 
 
+def _embed_logo(filename, prefix, x, y, size):
+    """Embed an official SVG or transparent PNG from assets/logos/ cleanly at (x, y)."""
+    path = os.path.join(LOGOS_DIR, filename)
+    if filename.lower().endswith(".png"):
+        with open(path, "rb") as f:
+            b64 = base64.b64encode(f.read()).decode("ascii")
+        return (
+            f'  <image x="{x:.1f}" y="{y:.1f}" width="{size}" height="{size}" '
+            f'preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,{b64}"/>'
+        )
+
+    # Inline SVG cleanly with collision-proof prefixed IDs
+    with open(path, encoding="utf-8") as f:
+        raw = f.read()
+
+    raw = re.sub(r"<\?xml[^>]*\?>", "", raw)
+    raw = re.sub(r"<!DOCTYPE[^>]*>", "", raw, flags=re.S)
+    raw = re.sub(r"<!--.*?-->", "", raw, flags=re.S)
+    raw = re.sub(r"<metadata[^>]*>.*?</metadata>", "", raw, flags=re.S)
+    raw = re.sub(r"<sodipodi:namedview[^>]*/>", "", raw, flags=re.S)
+    raw = re.sub(r"<sodipodi:namedview[^>]*>.*?</sodipodi:namedview>", "", raw, flags=re.S)
+
+    m = re.search(r"<svg\b([^>]*)>(.*)</svg>", raw, flags=re.S)
+    if not m:
+        raise ValueError(f"Could not parse SVG root in {path}")
+    attrs_str, inner = m.group(1), m.group(2)
+
+    # Extract viewBox (or fall back to width/height)
+    vb_m = re.search(r'viewBox\s*=\s*["\']([^"\']+)["\']', attrs_str)
+    if vb_m:
+        vb = vb_m.group(1).strip()
+    else:
+        wm = re.search(r'width\s*=\s*["\']([0-9.]+)', attrs_str)
+        hm = re.search(r'height\s*=\s*["\']([0-9.]+)', attrs_str)
+        w_val = wm.group(1) if wm else "64"
+        h_val = hm.group(1) if hm else "64"
+        vb = f"0 0 {w_val} {h_val}"
+
+    # Strip editor-only attributes (inkscape:*, sodipodi:*)
+    inner = re.sub(r'\s+(?:inkscape|sodipodi):[a-zA-Z0-9_-]+\s*=\s*"[^"]*"', "", inner)
+    inner = re.sub(r"\s+(?:inkscape|sodipodi):[a-zA-Z0-9_-]+\s*=\s*'[^']*'", "", inner)
+
+    # Namespace all IDs and references inside this SVG
+    ids = set(re.findall(r'\bid\s*=\s*["\']([^"\']+)["\']', inner))
+    for old_id in sorted(ids, key=len, reverse=True):
+        new_id = f"{prefix}_{old_id}"
+        inner = re.sub(rf'\bid\s*=\s*(["\']){re.escape(old_id)}\1', rf'id=\1{new_id}\1', inner)
+        inner = re.sub(rf'url\(#{re.escape(old_id)}\)', f"url(#{new_id})", inner)
+        inner = re.sub(
+            rf'((?:xlink:)?href\s*=\s*["\'])#{re.escape(old_id)}(["\'])',
+            rf"\g<1>#{new_id}\g<2>",
+            inner,
+        )
+        # Also handle CSS class/style references if any
+        inner = inner.replace(f"url('#{old_id}')", f"url('#{new_id}')")
+        inner = inner.replace(f'url("#{old_id}")', f'url("#{new_id}")')
+
+    # Namespace CSS classes inside <style> blocks so classes don't collide across SVGs
+    if "<style" in inner:
+        cls_names = set(re.findall(r"\.([a-zA-Z_][a-zA-Z0-9_-]*)\s*[{,:]", inner))
+        for cls in sorted(cls_names, key=len, reverse=True):
+            ncls = f"{prefix}_{cls}"
+            inner = re.sub(rf"\.{re.escape(cls)}(?=[\s{{,:])", f".{ncls}", inner)
+            inner = re.sub(
+                rf'(class\s*=\s*["\'][^"\']*\b){re.escape(cls)}(\b[^"\']*["\'])',
+                rf"\g<1>{ncls}\g<2>",
+                inner,
+            )
+
+    return (
+        f'  <svg x="{x:.1f}" y="{y:.1f}" width="{size}" height="{size}" '
+        f'viewBox="{vb}" preserveAspectRatio="xMidYMid meet">{inner}</svg>'
+    )
+
+
 # ---------------------------------------------------------------------------
-# Actual Project Icons (all 3 copied verbatim from Mustafa's real icon.svg files!)
+# Actual Project Icons (all 3 copied verbatim from Mustafa's real icon.svg files)
 # ---------------------------------------------------------------------------
 
 def _card_icon_divide_polygon(_t):
-    # Verbatim from Divide Polygon/qgis_plugin/divide_polygon/icon.svg (64x64)
     return (
         '<g transform="translate(22, 18) scale(0.36)">'
         '<g fill="none" stroke="#b6c0cb" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">'
@@ -314,7 +176,6 @@ def _card_icon_divide_polygon(_t):
 
 
 def _card_icon_raster_shifter(_t):
-    # Verbatim from Raster Shifter/qgis_plugin/raster_shifter/icon.svg (64x64)
     return (
         '<g transform="translate(22, 18) scale(0.36)">'
         '<g fill="none" stroke="#b6c0cb" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round">'
@@ -335,7 +196,6 @@ def _card_icon_raster_shifter(_t):
 
 
 def _card_icon_dms_converter(_t):
-    # Verbatim from DMS-DD Converter/icon.svg (64x64)
     return (
         '<g transform="translate(22, 18) scale(0.36)">'
         '<rect x="3" y="4" width="38" height="24" rx="6.5" fill="#b6c0cb"/>'
@@ -393,10 +253,6 @@ CARDS = [
 ]
 
 
-# ---------------------------------------------------------------------------
-# Compact CTA Pills (LinkedIn dominant primary + subtle understated QGIS button)
-# ---------------------------------------------------------------------------
-
 def render_linkedin_cta():
     w, h = 166, 30
     return "\n".join([
@@ -430,32 +286,31 @@ def render_stack_svg(theme_name):
     t = THEMES[theme_name]
     cols = max(len(r) for r in STACK_ROWS)
     rows = len(STACK_ROWS)
-    tile = 54
+    logo_size = 42
     cell_w = 94
-    cell_h = 78
+    cell_h = 68
     gap_x = 10
-    gap_y = 14
+    gap_y = 16
     pad = 4
     w = pad * 2 + cols * cell_w + (cols - 1) * gap_x  # 830px — matches full GitHub column
     h = pad * 2 + rows * cell_h + (rows - 1) * gap_y
 
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none" role="img" aria-label="Core Geomatics and Geospatial Stack">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
+        f'width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none" role="img" '
+        f'aria-label="Core Geomatics and Geospatial Stack">',
     ]
+    idx = 0
     for r_idx, row in enumerate(STACK_ROWS):
         y = pad + r_idx * (cell_h + gap_y)
-        for c_idx, (label, logo_fn) in enumerate(row):
+        for c_idx, (label, light_fn, dark_fn) in enumerate(row):
+            idx += 1
+            fn = dark_fn if (theme_name == "dark" and dark_fn) else light_fn
             cx = pad + c_idx * (cell_w + gap_x)
-            tx = cx + (cell_w - tile) // 2
-            lx = tx + (tile - 32) // 2
-            ly = y + (tile - 32) // 2
+            lx = cx + (cell_w - logo_size) / 2.0
+            parts.append(_embed_logo(fn, f"ic{idx}", lx, y, logo_size))
             parts.append(
-                f'  <rect x="{tx + 0.5}" y="{y + 0.5}" width="{tile - 1}" height="{tile - 1}" rx="12" '
-                f'fill="{t["tile_bg"]}" stroke="{t["tile_border"]}" stroke-width="1"/>'
-            )
-            parts.append(f'  <g transform="translate({lx}, {ly})">{logo_fn(t)}</g>')
-            parts.append(
-                f'  <text x="{cx + cell_w / 2:.1f}" y="{y + tile + 17}" text-anchor="middle" '
+                f'  <text x="{cx + cell_w / 2:.1f}" y="{y + logo_size + 18}" text-anchor="middle" '
                 f'fill="{t["label"]}" font-family="{FONT}" font-size="11.5" font-weight="500">{escape(label)}</text>'
             )
     parts.append("</svg>\n")
