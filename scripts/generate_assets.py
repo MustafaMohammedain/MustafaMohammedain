@@ -213,6 +213,29 @@ def _card_icon_dms_converter(_t):
     )
 
 
+def _card_icon_raster_optimizer(_t):
+    return (
+        '<g transform="translate(22, 18) scale(0.36)">'
+        '<path d="M8 21 V11 Q8 8 11 8 H21" fill="none" stroke="#b6c0cb" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>'
+        '<path d="M56 8 L47.5 16.5 M47.5 9.5 V16.5 H54.5 M8 56 L16.5 47.5 M16.5 54.5 V47.5 H9.5" fill="none" stroke="#fa1228" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>'
+        '<g fill="none" stroke="#b6c0cb" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round">'
+        '<path d="M15.5 30 L30.5 37.5 L45.5 30"/>'
+        '<path d="M18.5 39 L30.5 45 L42.5 39"/>'
+        '</g>'
+        '<g fill="#fa1228" stroke="#fa1228" stroke-width="0.7" stroke-linejoin="round">'
+        '<polygon points="30.5,14.35 36.7,17.45 30.5,20.55 24.3,17.45"/>'
+        '<polygon points="39.6,18.9 45.8,22 39.6,25.1 33.4,22"/>'
+        '<polygon points="21.4,18.9 27.6,22 21.4,25.1 15.2,22"/>'
+        '<polygon points="30.5,23.45 36.7,26.55 30.5,29.65 24.3,26.55"/>'
+        '</g>'
+        '<g fill="none" stroke="#fa1228" stroke-width="3.9" stroke-linecap="round">'
+        '<path d="M41.5 56 A15.5 15.5 0 0 1 56 41.5"/>'
+        '<path d="M48.9 56 A8.2 8.2 0 0 1 56 48.9"/>'
+        '</g>'
+        '</g>'
+    )
+
+
 def _card_icon_flight_planner(_t):
     return (
         '<g transform="translate(22, 18) scale(0.36)">'
@@ -226,6 +249,30 @@ def _card_icon_flight_planner(_t):
 
 CARDS = [
     {
+        "slug": "raster-optimizer",
+        "title": "raster_optimizer",
+        "lines": [
+            "Create Cloud Optimized GeoTIFFs (COGs) & compress",
+            "rasters with up to 90% storage savings.",
+        ],
+        "lang": "Python",
+        "lang_color": "#3572A5",
+        "meta": ["QGIS 3 & 4", "Desktop", "MIT"],
+        "icon": _card_icon_raster_optimizer,
+    },
+    {
+        "slug": "aerial-survey-flight-planner",
+        "title": "aerial-survey-flight-planner",
+        "lines": [
+            "Split UAV survey AOIs into compact flight blocks",
+            "with GCPs, QC, D-RTK bases & DJI Pilot 2 KML.",
+        ],
+        "lang": "Python",
+        "lang_color": "#3572A5",
+        "meta": ["QGIS 3 & 4", "Desktop", "MIT"],
+        "icon": _card_icon_flight_planner,
+    },
+    {
         "slug": "divide-polygon",
         "title": "divide-polygon",
         "lines": [
@@ -238,40 +285,28 @@ CARDS = [
         "icon": _card_icon_divide_polygon,
     },
     {
-        "slug": "raster-shifter",
-        "title": "raster-shifter",
-        "lines": [
-            "QGIS plugin to shift rasters horizontally (X/Y) and",
-            "apply constant vertical offsets (Z) to DEMs.",
-        ],
-        "lang": "Python",
-        "lang_color": "#3572A5",
-        "meta": ["QGIS Plugin", "GPL-2.0"],
-        "icon": _card_icon_raster_shifter,
-    },
-    {
         "slug": "dms-dd-converter",
         "title": "dms-dd-converter",
         "lines": [
-            "Offline desktop app for exact DMS, DDM & Decimal",
-            "Degrees conversion with map & CSV/KML/GeoJSON.",
+            "Exact DMS, DDM & Decimal Degrees conversion in a",
+            "QGIS dock panel, Processing tools & desktop app.",
         ],
         "lang": "Python",
         "lang_color": "#3572A5",
-        "meta": ["Desktop App", "MIT"],
+        "meta": ["QGIS 3 & 4", "Desktop", "MIT"],
         "icon": _card_icon_dms_converter,
     },
     {
-        "slug": "aerial-survey-flight-planner",
-        "title": "aerial-survey-flight-planner",
+        "slug": "raster-shifter",
+        "title": "raster-shifter",
         "lines": [
-            "Split UAV survey AOIs into compact flight blocks",
-            "with GCPs, QC, D-RTK bases & DJI Pilot 2 KML.",
+            "Shift rasters horizontally (X/Y, lossless COG/TIF)",
+            "and apply constant vertical (Z) offsets to DEMs.",
         ],
         "lang": "Python",
         "lang_color": "#3572A5",
-        "meta": ["Desktop App", "MIT"],
-        "icon": _card_icon_flight_planner,
+        "meta": ["QGIS 3 & 4", "GPL-2.0"],
+        "icon": _card_icon_raster_shifter,
     },
 ]
 
