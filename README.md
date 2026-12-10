@@ -6,7 +6,7 @@
 
 ### Who am I?
 
-I'm **Mustafa Mohammedain**, a Geomatics Specialist in Muscat, Oman, focused on **Photogrammetry, LiDAR, UAV survey workflows, and Enterprise GIS**. I build lightweight **geospatial utilities** and **QGIS plugins** engineered for accuracy, speed, and practical field-to-office workflows — connect on **[LinkedIn](https://www.linkedin.com/in/mustafamohammedain/)** or browse my releases on the **[QGIS Plugins Repository](https://plugins.qgis.org/plugins/author/Mustafa%20Mohammedain/)**.
+I'm **Mustafa Mohammedain**, a Geomatics Specialist, focused on **Photogrammetry, LiDAR, UAV survey workflows, and Enterprise GIS**. I build lightweight **geospatial utilities** and **GIS plugins** engineered for accuracy, speed, and practical field-to-office workflows — connect on **[LinkedIn](https://www.linkedin.com/in/mustafamohammedain/)** or browse my releases on the **[QGIS Plugins Repository](https://plugins.qgis.org/plugins/author/Mustafa%20Mohammedain/)**.
 
 <p align="left"><a href="https://www.linkedin.com/in/mustafamohammedain/"><img alt="Connect on LinkedIn" src="./assets/cta-linkedin.svg" height="30" /></a><img src="./assets/spacer.svg" width="8" height="1" alt="" /><a href="https://plugins.qgis.org/plugins/author/Mustafa%20Mohammedain/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cta-qgis-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/cta-qgis-light.svg" /><img alt="QGIS Plugins" src="./assets/cta-qgis-light.svg" height="30" /></picture></a></p>
 
