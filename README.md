@@ -26,7 +26,7 @@ I'm **Mustafa Mohammedain**, a Geomatics Specialist, focused on **Photogrammetry
 
 ### Tools & Plugins
 
-> Open-source **QGIS 3 & 4 plugins** and **geospatial utilities** for Cloud Optimized GeoTIFFs, UAV flight planning, analytical polygon partitioning, exact coordinate conversion, and raster/DEM alignment.
+> Open-source **GIS  plugins** and **geospatial utilities** for Cloud Optimized GeoTIFFs, UAV flight planning, analytical polygon partitioning, exact coordinate conversion, and raster/DEM alignment.
 
 <p align="left"><a href="https://github.com/MustafaMohammedain/raster_optimizer"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/raster-optimizer-dark.svg?v=2" /><source media="(prefers-color-scheme: light)" srcset="./assets/cards/raster-optimizer-light.svg?v=2" /><img alt="raster_optimizer" src="./assets/cards/raster-optimizer-light.svg?v=2" width="48.5%" /></picture></a><img src="./assets/spacer.svg" width="14" height="1" alt="" /><a href="https://github.com/MustafaMohammedain/aerial-survey-flight-planner"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cards/aerial-survey-flight-planner-dark.svg?v=2" /><source media="(prefers-color-scheme: light)" srcset="./assets/cards/aerial-survey-flight-planner-light.svg?v=2" /><img alt="aerial-survey-flight-planner" src="./assets/cards/aerial-survey-flight-planner-light.svg?v=2" width="48.5%" /></picture></a></p>
 
