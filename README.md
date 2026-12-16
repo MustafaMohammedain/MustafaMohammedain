@@ -1,15 +1,15 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&duration=3500&pause=1200&color=2DD4BF&center=true&vCenter=true&width=700&lines=Geomatics+Specialist+%26+Geospatial+Developer;Building+Open-Source+GIS+Plugins+%26+Utilities;Photogrammetry%2C+LiDAR+%26+UAV+Survey+Workflows;Enterprise+GIS+%7C+Cloud+Optimized+GeoTIFFs+%7C+3D;Python+%7C+QGIS+%7C+ArcGIS+Pro+%7C+Pix4D+%7C+Metashape" />
-    <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&duration=3500&pause=1200&color=0D9488&center=true&vCenter=true&width=700&lines=Geomatics+Specialist+%26+Geospatial+Developer;Building+Open-Source+GIS+Plugins+%26+Utilities;Photogrammetry%2C+LiDAR+%26+UAV+Survey+Workflows;Enterprise+GIS+%7C+Cloud+Optimized+GeoTIFFs+%7C+3D;Python+%7C+QGIS+%7C+ArcGIS+Pro+%7C+Pix4D+%7C+Metashape" />
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&duration=3500&pause=1200&color=0D9488&center=true&vCenter=true&width=700&lines=Geomatics+Specialist+%26+Geospatial+Developer;Building+Open-Source+GIS+Plugins+%26+Utilities;Photogrammetry%2C+LiDAR+%26+UAV+Survey+Workflows;Enterprise+GIS+%7C+Cloud+Optimized+GeoTIFFs+%7C+3D;Python+%7C+QGIS+%7C+ArcGIS+Pro+%7C+Pix4D+%7C+Metashape" alt="Typing SVG" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&duration=3500&pause=1200&color=F43F5E&center=true&vCenter=true&width=700&lines=Geomatics+Specialist+%26+Geospatial+Developer;Building+Open-Source+GIS+Plugins+%26+Utilities;Photogrammetry%2C+LiDAR+%26+UAV+Survey+Workflows;Enterprise+GIS+%7C+Cloud+Optimized+GeoTIFFs+%7C+3D;Python+%7C+QGIS+%7C+ArcGIS+Pro+%7C+Pix4D+%7C+Metashape" />
+    <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&duration=3500&pause=1200&color=DC143C&center=true&vCenter=true&width=700&lines=Geomatics+Specialist+%26+Geospatial+Developer;Building+Open-Source+GIS+Plugins+%26+Utilities;Photogrammetry%2C+LiDAR+%26+UAV+Survey+Workflows;Enterprise+GIS+%7C+Cloud+Optimized+GeoTIFFs+%7C+3D;Python+%7C+QGIS+%7C+ArcGIS+Pro+%7C+Pix4D+%7C+Metashape" />
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&duration=3500&pause=1200&color=DC143C&center=true&vCenter=true&width=700&lines=Geomatics+Specialist+%26+Geospatial+Developer;Building+Open-Source+GIS+Plugins+%26+Utilities;Photogrammetry%2C+LiDAR+%26+UAV+Survey+Workflows;Enterprise+GIS+%7C+Cloud+Optimized+GeoTIFFs+%7C+3D;Python+%7C+QGIS+%7C+ArcGIS+Pro+%7C+Pix4D+%7C+Metashape" alt="Typing SVG" />
   </picture>
 </p>
 
 <p align="left">
-  <img alt="Geomatics Specialist" src="https://img.shields.io/badge/Geomatics_Specialist-GIS-111827?style=flat&labelColor=111827&color=0D9488" />
-  <img alt="Photogrammetry and LiDAR" src="https://img.shields.io/badge/Photogrammetry_%26_LiDAR-3D-111827?style=flat&labelColor=111827&color=0D9488" />
-  <img alt="Geospatial Tools" src="https://img.shields.io/badge/Geospatial_Tools-Python-111827?style=flat&labelColor=111827&color=0D9488" />
+  <img alt="Geomatics Specialist" src="https://img.shields.io/badge/Geomatics_Specialist-GIS-111827?style=flat&labelColor=111827&color=DC143C" />
+  <img alt="Photogrammetry and LiDAR" src="https://img.shields.io/badge/Photogrammetry_%26_LiDAR-3D-111827?style=flat&labelColor=111827&color=DC143C" />
+  <img alt="Geospatial Tools" src="https://img.shields.io/badge/Geospatial_Tools-Python-111827?style=flat&labelColor=111827&color=DC143C" />
 </p>
 
 ### Who am I?
