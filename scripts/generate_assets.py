@@ -13,16 +13,26 @@ Produces:
 - ``assets/spacer.svg``: transparent spacer for clean card gutters.
 """
 
+import argparse
 import base64
 from html import escape
+from html.parser import HTMLParser
+import json
 import os
 import re
+import urllib.error
+import urllib.request
 import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS_DIR = os.path.join(ROOT, "assets")
 LOGOS_DIR = os.path.join(ASSETS_DIR, "logos")
 CARDS_DIR = os.path.join(ASSETS_DIR, "cards")
+CARD_ICONS_DIR = os.path.join(ASSETS_DIR, "card-icons")
+METRICS_PATH = os.path.join(ASSETS_DIR, "metrics.json")
+README_PATH = os.path.join(ROOT, "README.md")
+QGIS_AUTHOR_URL = "https://plugins.qgis.org/plugins/author/Mustafa%20Mohammedain/"
+GITHUB_OWNER = "MustafaMohammedain"
 
 FONT = "'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, Helvetica, Arial, sans-serif"
 
@@ -87,34 +97,21 @@ STACK_GROUPS = [
 ]
 
 
-def _embed_logo(filename, prefix, x, y, size):
-    """Embed an official SVG or transparent PNG from assets/logos/ cleanly at (x, y)."""
-    path = os.path.join(LOGOS_DIR, filename)
-    if filename.lower().endswith(".png"):
-        with open(path, "rb") as f:
-            b64 = base64.b64encode(f.read()).decode("ascii")
-        return (
-            f'  <image x="{x:.1f}" y="{y:.1f}" width="{size}" height="{size}" '
-            f'preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,{b64}"/>'
-        )
-
-    # Inline SVG cleanly with collision-proof prefixed IDs
-    with open(path, encoding="utf-8") as f:
-        raw = f.read()
-
+def _embed_svg_markup(raw, prefix, x, y, size):
+    """Inline an SVG string cleanly at (x, y) with collision-proof prefixed IDs."""
     raw = re.sub(r"<\?xml[^>]*\?>", "", raw)
     raw = re.sub(r"<!DOCTYPE[^>]*>", "", raw, flags=re.S)
     raw = re.sub(r"<!--.*?-->", "", raw, flags=re.S)
     raw = re.sub(r"<metadata[^>]*>.*?</metadata>", "", raw, flags=re.S)
+    raw = re.sub(r"<title[^>]*>.*?</title>", "", raw, flags=re.S)
     raw = re.sub(r"<sodipodi:namedview[^>]*/>", "", raw, flags=re.S)
     raw = re.sub(r"<sodipodi:namedview[^>]*>.*?</sodipodi:namedview>", "", raw, flags=re.S)
 
     m = re.search(r"<svg\b([^>]*)>(.*)</svg>", raw, flags=re.S)
     if not m:
-        raise ValueError(f"Could not parse SVG root in {path}")
+        raise ValueError("Could not parse SVG root")
     attrs_str, inner = m.group(1), m.group(2)
 
-    # Extract viewBox (or fall back to width/height)
     vb_m = re.search(r'viewBox\s*=\s*["\']([^"\']+)["\']', attrs_str)
     if vb_m:
         vb = vb_m.group(1).strip()
@@ -125,11 +122,16 @@ def _embed_logo(filename, prefix, x, y, size):
         h_val = hm.group(1) if hm else "64"
         vb = f"0 0 {w_val} {h_val}"
 
-    # Strip editor-only attributes (inkscape:*, sodipodi:*)
+    forwarded = []
+    for attr in ("fill", "stroke", "stroke-width", "stroke-linecap", "stroke-linejoin"):
+        am = re.search(rf'\b{attr}\s*=\s*["\']([^"\']+)["\']', attrs_str)
+        if am:
+            forwarded.append(f'{attr}="{am.group(1)}"')
+    forwarded_attrs = (" " + " ".join(forwarded)) if forwarded else ""
+
     inner = re.sub(r'\s+(?:inkscape|sodipodi):[a-zA-Z0-9_-]+\s*=\s*"[^"]*"', "", inner)
     inner = re.sub(r"\s+(?:inkscape|sodipodi):[a-zA-Z0-9_-]+\s*=\s*'[^']*'", "", inner)
 
-    # Namespace all IDs and references inside this SVG
     ids = set(re.findall(r'\bid\s*=\s*["\']([^"\']+)["\']', inner))
     for old_id in sorted(ids, key=len, reverse=True):
         new_id = f"{prefix}_{old_id}"
@@ -140,11 +142,9 @@ def _embed_logo(filename, prefix, x, y, size):
             rf"\g<1>#{new_id}\g<2>",
             inner,
         )
-        # Also handle CSS class/style references if any
         inner = inner.replace(f"url('#{old_id}')", f"url('#{new_id}')")
         inner = inner.replace(f'url("#{old_id}")', f'url("#{new_id}")')
 
-    # Namespace CSS classes inside <style> blocks so classes don't collide across SVGs
     if "<style" in inner:
         cls_names = set(re.findall(r"\.([a-zA-Z_][a-zA-Z0-9_-]*)\s*[{,:]", inner))
         for cls in sorted(cls_names, key=len, reverse=True):
@@ -158,8 +158,127 @@ def _embed_logo(filename, prefix, x, y, size):
 
     return (
         f'  <svg x="{x:.1f}" y="{y:.1f}" width="{size}" height="{size}" '
-        f'viewBox="{vb}" preserveAspectRatio="xMidYMid meet">{inner}</svg>'
+        f'viewBox="{vb}" preserveAspectRatio="xMidYMid meet"{forwarded_attrs}>{inner}</svg>'
     )
+
+
+def _embed_logo(filename, prefix, x, y, size):
+    """Embed an official SVG or transparent PNG from assets/logos/ cleanly at (x, y)."""
+    path = os.path.join(LOGOS_DIR, filename)
+    if filename.lower().endswith(".png"):
+        with open(path, "rb") as f:
+            b64 = base64.b64encode(f.read()).decode("ascii")
+        return (
+            f'  <image x="{x:.1f}" y="{y:.1f}" width="{size}" height="{size}" '
+            f'preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,{b64}"/>'
+        )
+
+    with open(path, encoding="utf-8") as f:
+        raw = f.read()
+    return _embed_svg_markup(raw, prefix, x, y, size)
+
+
+def _fetch_text(url, timeout=20):
+    req = urllib.request.Request(url, headers={"User-Agent": "MustafaMohammedain-Profile-Sync/1.0"})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return resp.read().decode("utf-8")
+
+
+class _QgisTableParser(HTMLParser):
+    """Parse (plugin_name, download_count) rows from the QGIS author plugins table."""
+
+    def __init__(self):
+        super().__init__()
+        self.rows = []
+        self._in_tr = False
+        self._in_td = False
+        self._cur_row = []
+        self._cur_cell = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "tr":
+            self._in_tr = True
+            self._cur_row = []
+        elif tag == "td" and self._in_tr:
+            self._in_td = True
+            self._cur_cell = []
+
+    def handle_endtag(self, tag):
+        if tag == "td" and self._in_td:
+            self._in_td = False
+            self._cur_row.append(" ".join("".join(self._cur_cell).split()))
+        elif tag == "tr" and self._in_tr:
+            self._in_tr = False
+            if self._cur_row:
+                self.rows.append(self._cur_row)
+
+    def handle_data(self, data):
+        if self._in_td:
+            self._cur_cell.append(data)
+
+
+def load_metrics():
+    if os.path.isfile(METRICS_PATH):
+        with open(METRICS_PATH, encoding="utf-8") as f:
+            return json.load(f)
+    return {"total_qgis_downloads": 0, "qgis_downloads": {}}
+
+
+def sync_card_icons():
+    os.makedirs(CARD_ICONS_DIR, exist_ok=True)
+    for card in CARDS:
+        url = f"https://raw.githubusercontent.com/{GITHUB_OWNER}/{card['repo']}/main/{card['icon_path']}"
+        dest = os.path.join(CARD_ICONS_DIR, f"{card['slug']}.svg")
+        try:
+            raw = _fetch_text(url)
+            ET.fromstring(raw)
+            with open(dest, "w", encoding="utf-8", newline="\n") as f:
+                f.write(raw.rstrip() + "\n")
+            print(f"Synced icon: {card['slug']} <- {card['repo']}/{card['icon_path']}")
+        except (urllib.error.URLError, ET.ParseError, OSError) as exc:
+            print(f"Warning: could not sync icon for {card['slug']} ({exc})")
+
+
+def sync_qgis_downloads(existing_metrics):
+    downloads = dict(existing_metrics.get("qgis_downloads", {}))
+    name_to_slug = {c["qgis_name"].lower(): c["slug"] for c in CARDS if c.get("qgis_name")}
+    try:
+        html = _fetch_text(QGIS_AUTHOR_URL)
+        parser = _QgisTableParser()
+        parser.feed(html)
+        matched = 0
+        for row in parser.rows:
+            for idx, cell in enumerate(row[:-1]):
+                slug = name_to_slug.get(cell.strip().lower())
+                if slug:
+                    count_txt = row[idx + 1].replace(",", "").strip()
+                    if count_txt.isdigit():
+                        downloads[slug] = int(count_txt)
+                        matched += 1
+                    break
+        print(f"Synced QGIS downloads for {matched} plugin(s).")
+    except (urllib.error.URLError, OSError) as exc:
+        print(f"Warning: could not sync QGIS downloads ({exc})")
+
+    total = sum(downloads.values())
+    metrics = {
+        "total_qgis_downloads": total,
+        "qgis_downloads": {c["slug"]: downloads[c["slug"]] for c in CARDS if c["slug"] in downloads},
+    }
+    with open(METRICS_PATH, "w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(metrics, indent=2) + "\n")
+    return metrics
+
+
+def bump_readme_cache_buster():
+    with open(README_PATH, encoding="utf-8") as f:
+        text = f.read()
+    versions = [int(v) for v in re.findall(r"\?v=(\d+)", text)]
+    next_v = (max(versions) + 1) if versions else 1
+    updated = re.sub(r"\?v=\d+", f"?v={next_v}", text)
+    with open(README_PATH, "w", encoding="utf-8", newline="\n") as f:
+        f.write(updated)
+    print(f"Bumped README cache-buster to ?v={next_v}.")
 
 
 # ---------------------------------------------------------------------------
@@ -344,6 +463,10 @@ def _card_icon_centerline(_t):
 CARDS = [
     {
         "slug": "raster-optimizer",
+        "repo": "Raster_Optimizer",
+        "icon_path": "rasteropt/web/icon.svg",
+        "qgis_name": "Raster Optimizer",
+        "icon_box": (20, 16, 40),
         "title": "Raster Optimizer",
         "version": "v1.0.6",
         "lines": [
@@ -357,6 +480,10 @@ CARDS = [
     },
     {
         "slug": "aerial-survey-flight-planner",
+        "repo": "Aerial-Survey-Flight-Planner",
+        "icon_path": "qgis_plugin/aerial_survey_flight_planner/icon.svg",
+        "qgis_name": "Aerial Survey Flight Planner",
+        "icon_box": (20, 16, 40),
         "title": "Aerial Survey Flight Planner",
         "version": "v1.1.0",
         "lines": [
@@ -370,6 +497,10 @@ CARDS = [
     },
     {
         "slug": "sort",
+        "repo": "SORT",
+        "icon_path": "assets/icon.svg",
+        "qgis_name": "SORT",
+        "icon_box": (20, 16, 40),
         "title": "SORT",
         "version": "v0.1.0",
         "lines": [
@@ -383,6 +514,10 @@ CARDS = [
     },
     {
         "slug": "centerline",
+        "repo": "Centerline",
+        "icon_path": "qgis_plugin/centerline_extractor/icon.svg",
+        "qgis_name": "Centerline",
+        "icon_box": (20, 16, 40),
         "title": "Centerline",
         "version": "v1.0.1",
         "lines": [
@@ -396,6 +531,10 @@ CARDS = [
     },
     {
         "slug": "divide-polygon",
+        "repo": "Divide-Polygon",
+        "icon_path": "qgis_plugin/divide_polygon/icon.svg",
+        "qgis_name": "Divide Polygon",
+        "icon_box": (20, 16, 40),
         "title": "Divide Polygon",
         "version": "v1.1.0",
         "lines": [
@@ -409,6 +548,10 @@ CARDS = [
     },
     {
         "slug": "dms-dd-converter",
+        "repo": "DMS-DD-Converter",
+        "icon_path": "qgis_plugin/dms_dd_converter/icon.svg",
+        "qgis_name": "DMS-DD Converter",
+        "icon_box": (20, 16, 40),
         "title": "DMS-DD Converter",
         "version": "v1.0.0",
         "lines": [
@@ -422,6 +565,10 @@ CARDS = [
     },
     {
         "slug": "raster-shifter",
+        "repo": "Raster-Shifter",
+        "icon_path": "qgis_plugin/raster_shifter/icon.svg",
+        "qgis_name": "Raster Shifter",
+        "icon_box": (20, 16, 40),
         "title": "Raster Shifter",
         "version": "v1.0.1",
         "lines": [
@@ -435,6 +582,10 @@ CARDS = [
     },
     {
         "slug": "basemap",
+        "repo": "BASEMAP",
+        "icon_path": "basemap/icons/basemap.svg",
+        "qgis_name": "BASEMAP",
+        "icon_box": (22, 18, 36),
         "title": "BASEMAP",
         "version": "v1.0.1",
         "lines": [
@@ -462,18 +613,20 @@ def render_linkedin_cta():
     ])
 
 
-def render_qgis_cta(theme_name):
+def render_qgis_cta(theme_name, total_downloads=0):
     t = THEMES[theme_name]
-    w, h = 114, 30
+    label = f"QGIS Plugins · {total_downloads:,}" if total_downloads > 0 else "QGIS Plugins"
+    w = 166 if total_downloads > 0 else 114
+    h = 30
     return "\n".join([
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="QGIS Plugins">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(label)}">',
         f'  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="6" fill="{t["btn_bg"]}" stroke="{t["btn_border"]}" stroke-width="1"/>',
         '  <g transform="translate(10, 6.5) scale(0.52)">',
         '    <path d="M15.6 4.2a11.4 11.4 0 1 0 7.2 20.2l-3.3-3.3a6.7 6.7 0 1 1 2.1-2.1l3.3 3.3A11.4 11.4 0 0 0 15.6 4.2Z" fill="#589632"/>',
         '    <polygon points="15.2,15.2 28.2,28.2 23.2,28.2 15.2,20.2" fill="#93B023"/>',
         '    <polygon points="14.2,14.2 21.8,21.8 18.4,25.2 14.2,17.8" fill="#EE7913"/>',
         "  </g>",
-        f'  <text x="32" y="19.2" fill="{t["btn_text"]}" font-family="{FONT}" font-size="12" font-weight="500">QGIS Plugins</text>',
+        f'  <text x="32" y="19.2" fill="{t["btn_text"]}" font-family="{FONT}" font-size="12" font-weight="500">{escape(label)}</text>',
         "</svg>\n",
     ])
 
@@ -524,9 +677,20 @@ def render_stack_svg(theme_name):
     return "\n".join(parts)
 
 
-def render_card_svg(card, theme_name):
+def render_card_svg(card, theme_name, downloads=None):
     t = THEMES[theme_name]
     w, h = 400, 154
+
+    synced_icon = os.path.join(CARD_ICONS_DIR, f"{card['slug']}.svg")
+    if os.path.isfile(synced_icon):
+        with open(synced_icon, encoding="utf-8") as f:
+            icon_markup = _embed_svg_markup(
+                f.read(),
+                f"ci_{card['slug'].replace('-', '_')}",
+                *card["icon_box"],
+            ).strip()
+    else:
+        icon_markup = card["icon"](t)
 
     version_svg = []
     if card.get("version"):
@@ -558,11 +722,22 @@ def render_card_svg(card, theme_name):
         )
         mx += pw + 8
 
+    if isinstance(downloads, int) and downloads > 0:
+        dl_text = f"{downloads:,}" if downloads < 10000 else f"{downloads / 1000:.1f}k"
+        icon_x = 382 - int(len(dl_text) * 6.5) - 14
+        footer.append(
+            f'  <g transform="translate({icon_x}, 123)" fill="none" stroke="{t["muted"]}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">'
+            f'<path d="M5 1v6.5M2.5 5.2 5 7.8 7.5 5.2M1.5 10h7"/></g>'
+        )
+        footer.append(
+            f'  <text x="382" y="132.5" text-anchor="end" fill="{t["muted"]}" font-family="{FONT}" font-size="11.5" font-weight="500">{escape(dl_text)}</text>'
+        )
+
     return "\n".join([
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none" role="img" aria-label="{escape(card["title"])}">',
         f'  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="12" stroke="{t["border"]}" stroke-width="1" fill="none"/>',
         f'  <rect x="1" y="16" width="3" height="28" rx="1.5" fill="{t["accent"]}"/>',
-        f'  {card["icon"](t)}',
+        f'  {icon_markup}',
         f'  <text x="70" y="40" fill="{t["title"]}" font-family="{FONT}" font-size="16" font-weight="600">{escape(card["title"])}</text>',
         *version_svg,
         *lines_svg,
@@ -572,7 +747,23 @@ def render_card_svg(card, theme_name):
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Generate GitHub profile SVG assets.")
+    parser.add_argument("--sync", action="store_true", help="Sync card icons and QGIS downloads before generating.")
+    parser.add_argument("--bump-readme", action="store_true", help="Bump ?v=N cache-busters in README.md and exit.")
+    args = parser.parse_args()
+
+    if args.bump_readme:
+        bump_readme_cache_buster()
+        return
+
     os.makedirs(CARDS_DIR, exist_ok=True)
+    metrics = load_metrics()
+    if args.sync:
+        sync_card_icons()
+        metrics = sync_qgis_downloads(metrics)
+
+    total_downloads = int(metrics.get("total_qgis_downloads", 0) or 0)
+    per_plugin = metrics.get("qgis_downloads", {})
     written = []
 
     def _write(path, content):
@@ -588,10 +779,13 @@ def main():
     )
 
     for theme in ("light", "dark"):
-        _write(os.path.join(ASSETS_DIR, f"cta-qgis-{theme}.svg"), render_qgis_cta(theme))
+        _write(os.path.join(ASSETS_DIR, f"cta-qgis-{theme}.svg"), render_qgis_cta(theme, total_downloads))
         _write(os.path.join(ASSETS_DIR, f"stack-{theme}.svg"), render_stack_svg(theme))
         for card in CARDS:
-            _write(os.path.join(CARDS_DIR, f"{card['slug']}-{theme}.svg"), render_card_svg(card, theme))
+            _write(
+                os.path.join(CARDS_DIR, f"{card['slug']}-{theme}.svg"),
+                render_card_svg(card, theme, per_plugin.get(card["slug"])),
+            )
 
     print(f"Generated and validated {len(written)} SVG asset(s).")
 

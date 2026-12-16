@@ -1,7 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="154" viewBox="0 0 400 154" fill="none" role="img" aria-label="Aerial Survey Flight Planner">
   <rect x="0.5" y="0.5" width="399" height="153" rx="12" stroke="#d8dee4" stroke-width="1" fill="none"/>
   <rect x="1" y="16" width="3" height="28" rx="1.5" fill="#dc143c"/>
-  <g transform="translate(20, 16) scale(0.625)"><path d="M29.5 9.5 H14.5 Q10 9.5 9.3 14 L6.5 49.5 Q6.1 54 10.6 54.5 L46.5 55.5 Q50.8 55.6 51.8 52" fill="none" stroke="#b6c0cb" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 44.5 H26 A6.5 6.5 0 0 0 26 31.5 H20.5 A6.5 6.5 0 0 1 20.5 18.5 H28.5" fill="none" stroke="#fa1228" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="44.5" r="3.8" fill="#fa1228"/><polygon points="48,20.5 58.5,40.5 51,46.8 36.5,42" fill="#fa1228" fill-opacity="0.16"/><path d="M48 20.5 L36.5 42 M48 20.5 L51 46.8 M48 20.5 L58.5 40.5" fill="none" stroke="#b6c0cb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><polygon points="44,35.8 58.5,40.5 51,46.8 36.5,42" fill="#fa1228" fill-opacity="0.28" stroke="#fa1228" stroke-width="3" stroke-linejoin="round"/><path d="M61 15.5 C61 13.8 58.2 13.2 53.8 13.2 L46.5 4.5 H42.8 L46.4 13.2 H40.5 L37.8 9.8 H35.4 L37.3 15.5 L35.4 21.2 H37.8 L40.5 17.8 H46.4 L42.8 26.5 H46.5 L53.8 17.8 C58.2 17.8 61 17.2 61 15.5 Z" fill="#fa1228" stroke="#fa1228" stroke-width="0.8" stroke-linejoin="round"/></g>
+  <svg x="20.0" y="16.0" width="40" height="40" viewBox="0 0 64 64" preserveAspectRatio="xMidYMid meet">
+  
+  
+  <path d="M29.5 9.5 H14.5 Q10 9.5 9.3 14 L6.5 49.5 Q6.1 54 10.6 54.5 L46.5 55.5 Q50.8 55.6 51.8 52"
+        fill="none" stroke="#b6c0cb" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <path d="M16 44.5 H26 A6.5 6.5 0 0 0 26 31.5 H20.5 A6.5 6.5 0 0 1 20.5 18.5 H28.5"
+        fill="none" stroke="#fa1228" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="16" cy="44.5" r="3.8" fill="#fa1228"/>
+  
+  <polygon points="48,20.5 58.5,40.5 51,46.8 36.5,42" fill="#fa1228" fill-opacity="0.16"/>
+  <path d="M48 20.5 L36.5 42 M48 20.5 L51 46.8 M48 20.5 L58.5 40.5" fill="none" stroke="#b6c0cb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="44,35.8 58.5,40.5 51,46.8 36.5,42" fill="#fa1228" fill-opacity="0.28" stroke="#fa1228" stroke-width="3" stroke-linejoin="round"/>
+  
+  <path d="M61 15.5 C61 13.8 58.2 13.2 53.8 13.2 L46.5 4.5 H42.8 L46.4 13.2 H40.5 L37.8 9.8 H35.4 L37.3 15.5 L35.4 21.2 H37.8 L40.5 17.8 H46.4 L42.8 26.5 H46.5 L53.8 17.8 C58.2 17.8 61 17.2 61 15.5 Z"
+        fill="#fa1228" stroke="#fa1228" stroke-width="0.8" stroke-linejoin="round"/>
+</svg>
   <text x="70" y="40" fill="#1f2328" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">Aerial Survey Flight Planner</text>
   <rect x="331" y="24" width="53" height="20" rx="10" fill="#f6f8fa" stroke="#d8dee4" stroke-width="1"/>
   <text x="357.5" y="37.5" text-anchor="middle" fill="#57606a" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, Helvetica, Arial, sans-serif" font-size="11" font-weight="500">v1.1.0</text>
@@ -15,4 +31,6 @@
   <text x="219.0" y="132.5" text-anchor="middle" fill="#57606a" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, Helvetica, Arial, sans-serif" font-size="11" font-weight="500">Desktop</text>
   <rect x="258" y="118.5" width="56" height="20" rx="10" fill="#f6f8fa" stroke="#d8dee4" stroke-width="1"/>
   <text x="286.0" y="132.5" text-anchor="middle" fill="#57606a" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, Helvetica, Arial, sans-serif" font-size="11" font-weight="500">MIT</text>
+  <g transform="translate(349, 123)" fill="none" stroke="#57606a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 1v6.5M2.5 5.2 5 7.8 7.5 5.2M1.5 10h7"/></g>
+  <text x="382" y="132.5" text-anchor="end" fill="#57606a" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500">183</text>
 </svg>
