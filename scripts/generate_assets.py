@@ -8,8 +8,8 @@ Produces:
   (830px wide) embedding crisp official SVGs & transparent PNGs from ``assets/logos/``.
 - ``assets/cta-linkedin.svg`` & ``assets/cta-qgis-{light,dark}.svg``:
   dominant LinkedIn primary button + compact understated QGIS Plugins button.
-- ``assets/cards/<slug>-{light,dark}.svg``: crisp 400x140 transparent-fill cards
-  featuring each project's real ``icon.svg``.
+- ``assets/cards/<slug>-{light,dark}.svg``: crisp 400x154 transparent-fill cards
+  featuring each project's real ``icon.svg`` (8 projects).
 - ``assets/spacer.svg``: transparent spacer for clean card gutters.
 """
 
@@ -157,12 +157,12 @@ def _embed_logo(filename, prefix, x, y, size):
 
 
 # ---------------------------------------------------------------------------
-# Actual Project Icons (all 3 copied verbatim from Mustafa's real icon.svg files)
+# Actual Project Icons (all 8 copied verbatim from Mustafa's real icon.svg files)
 # ---------------------------------------------------------------------------
 
 def _card_icon_divide_polygon(_t):
     return (
-        '<g transform="translate(22, 18) scale(0.36)">'
+        '<g transform="translate(20, 16) scale(0.625)">'
         '<g fill="none" stroke="#b6c0cb" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">'
         '<path d="M9 24.5 L14.5 11.5 Q15.5 9.5 18 9.2 L25 8.5"/>'
         '<path d="M39.5 7.2 L47.5 6.5 Q49.8 6.4 50.8 8.6 L56 22.5"/>'
@@ -177,7 +177,7 @@ def _card_icon_divide_polygon(_t):
 
 def _card_icon_raster_shifter(_t):
     return (
-        '<g transform="translate(22, 18) scale(0.36)">'
+        '<g transform="translate(20, 16) scale(0.625)">'
         '<g fill="none" stroke="#b6c0cb" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round">'
         '<path d="M5.5 34 V26.5 Q5.5 23.5 8.5 23.5 H16"/>'
         '<path d="M5.5 49 V55.5 Q5.5 58.5 8.5 58.5 H16"/>'
@@ -197,7 +197,7 @@ def _card_icon_raster_shifter(_t):
 
 def _card_icon_dms_converter(_t):
     return (
-        '<g transform="translate(22, 18) scale(0.36)">'
+        '<g transform="translate(20, 16) scale(0.625)">'
         '<rect x="3" y="4" width="38" height="24" rx="6.5" fill="#b6c0cb"/>'
         '<circle cx="12.5" cy="16.5" r="4.3" fill="none" stroke="#ffffff" stroke-width="3"/>'
         '<path d="M23.5 11 L21.8 18.2" fill="none" stroke="#ffffff" stroke-width="2.9" stroke-linecap="round"/>'
@@ -215,7 +215,7 @@ def _card_icon_dms_converter(_t):
 
 def _card_icon_raster_optimizer(_t):
     return (
-        '<g transform="translate(22, 18) scale(0.36)">'
+        '<g transform="translate(20, 16) scale(0.625)">'
         '<path d="M8 21 V11 Q8 8 11 8 H21" fill="none" stroke="#b6c0cb" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>'
         '<path d="M56 8 L47.5 16.5 M47.5 9.5 V16.5 H54.5 M8 56 L16.5 47.5 M16.5 54.5 V47.5 H9.5" fill="none" stroke="#fa1228" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>'
         '<g fill="none" stroke="#b6c0cb" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round">'
@@ -238,11 +238,69 @@ def _card_icon_raster_optimizer(_t):
 
 def _card_icon_flight_planner(_t):
     return (
-        '<g transform="translate(22, 18) scale(0.36)">'
+        '<g transform="translate(20, 16) scale(0.625)">'
         '<path d="M31 10 H15 Q10.5 10 9.8 14.4 L6.8 49.4 Q6.4 54 11 54.5 L47.5 55.5 Q52 55.6 52.6 51.2 L54 37.5" fill="none" stroke="#b6c0cb" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
         '<path d="M17.5 45.5 H31 A6.5 6.5 0 0 0 31 32.5 H22 A6.5 6.5 0 0 1 22 19.5 H27.5" fill="none" stroke="#fa1228" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>'
         '<circle cx="17.5" cy="45.5" r="3.9" fill="#fa1228"/>'
         '<path d="M61 19.5 C61 17.6 58 16.8 53 16.8 L44.5 6.2 H40.5 L44.7 16.8 H38.5 L35.4 12.7 H32.8 L35 19.5 L32.8 26.3 H35.4 L38.5 22.2 H44.7 L40.5 32.8 H44.5 L53 22.2 C58 22.2 61 21.4 61 19.5 Z" fill="#fa1228" stroke="#fa1228" stroke-width="1" stroke-linejoin="round"/>'
+        "</g>"
+    )
+
+
+def _card_icon_sort(_t):
+    return (
+        '<g transform="translate(20, 16) scale(0.625)">'
+        '<g fill="none" stroke="#fa1228" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round">'
+        '<path d="M16 47 L21 16 L48 25 V52"/>'
+        '<path d="M42 46.5 L48 53 L54 46.5"/>'
+        "</g>"
+        '<circle cx="16" cy="47" r="10.4" fill="#fa1228"/>'
+        '<path d="M13.6 44.3 L16.2 41.8 V52.2 M13.4 52.2 H19.0" fill="none" stroke="#ffffff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>'
+        '<circle cx="21" cy="16" r="10.4" fill="#b6c0cb"/>'
+        '<path d="M17.8 13.7 C17.8 11.0 24.2 11.0 24.2 13.9 C24.2 16.0 21.4 17.6 17.7 21.0 H24.5" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'
+        '<circle cx="48" cy="25" r="10.4" fill="#b6c0cb"/>'
+        '<path d="M44.9 21.8 C45.2 19.6 51.0 19.6 51.0 22.3 C51.0 24.1 49.0 24.9 47.2 24.9 C49.4 24.9 51.3 25.9 51.3 28.0 C51.3 30.8 45.1 30.9 44.7 28.5" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'
+        "</g>"
+    )
+
+
+def _card_icon_basemap(_t):
+    return (
+        '<g transform="translate(22, 18) scale(0.36)">'
+        '<path fill="#EDE1CB" fill-rule="evenodd" d="M20 0H80C91.046 0 100 8.954 100 20V80C100 91.046 91.046 100 80 100H20C8.954 100 0 91.046 0 80V20C0 8.954 8.954 0 20 0Z"/>'
+        '<path fill="#6AC0E8" fill-rule="evenodd" d="M100 23.283L100 20C100 8.954 91.046 0 80 0L73.44 0Q77.38 14.89 100 23.283Z"/>'
+        '<path fill="#FFFFFF" fill-rule="evenodd" d="M100 27.71L100 31.313L75.129 25.233L75.748 37.915L72.252 38.085L71.583 24.366L56.584 20.7L57.416 17.3L71.405 20.72L70.394 0L73.898 0L74.951 21.587L100 27.71Z"/>'
+        '<path fill="#E69E08" fill-rule="evenodd" d="M100 37.045L100 43.018Q92.317 45.281 85.364 44.743Q80.208 44.343 72.105 41.586Q64.762 39.087 61.002 39.165Q54.885 39.291 47.628 44.34L44.372 39.66Q53.044 33.628 60.884 33.466Q65.648 33.368 73.941 36.19Q81.364 38.715 85.804 39.06Q92.419 39.572 100 37.045Z"/>'
+        '<path fill="#4A6327" fill-rule="evenodd" d="M64.069 0L47 55L0 63.46L0 20C0 8.954 8.954 0 20 0L64.069 0L64.069 0Z"/>'
+        '<path fill="#C79450" fill-rule="evenodd" d="M28.125 0L30 5L0.454 15.744C2.404 6.743 10.414 0 20 0L28.125 0Z"/>'
+        '<path fill="#879436" fill-rule="evenodd" d="M0 20L35 6L39 21L6 26L0 20Z"/>'
+        '<path fill="#ECB766" fill-rule="evenodd" d="M52.5 0L37 4L39 20L58 14L65.778 0L52.5 0Z"/>'
+        '<path fill="#9BA820" fill-rule="evenodd" d="M60 15L39 22L42 34L50 36L60 15Z"/>'
+        '<path fill="#638326" fill-rule="evenodd" d="M0 30L0 64L44 62L49 44L0 30Z"/>'
+        '<path fill="#E6AC5F" fill-rule="evenodd" d="M0 58L0 34.467L13 31L26 45L0 58Z"/>'
+        '<path fill="#334F23" fill-rule="evenodd" d="M0 30.615L0 20C0 19.147 0.053 18.307 0.157 17.482Q6.485 16.465 12.238 18.339Q17.766 20.141 26.424 26.971Q32.974 32.138 36.739 33.96Q42.724 36.856 49.772 36.604L50.228 49.396Q40.007 49.761 31.164 45.482Q26.142 43.052 18.496 37.02Q11.63 31.604 8.273 30.51Q4.619 29.319 0 30.615Z"/>'
+        '<path fill="#C1BB73" fill-rule="evenodd" d="M0 28.751L0 20C0 19.777 0.004 19.556 0.011 19.335Q6.156 18.251 11.681 20.051Q16.903 21.753 25.309 28.384Q32.013 33.673 35.955 35.58Q42.342 38.671 49.836 38.403L50.164 47.597Q40.389 47.946 31.948 43.862Q27.103 41.517 19.611 35.607Q12.493 29.992 8.83 28.798Q4.855 27.503 0 28.751Z"/>'
+        '<path fill="#006F7B" fill-rule="evenodd" d="M0 27.823L0 20.252Q6.02 19.153 11.402 20.907Q16.471 22.559 24.752 29.091Q31.533 34.44 35.563 36.39Q42.151 39.578 49.868 39.302L50.132 46.698Q40.58 47.039 32.34 43.052Q27.583 40.75 20.168 34.901Q12.924 29.186 9.109 27.943Q4.976 26.596 0 27.823Z"/>'
+        '<path fill="#EFE3D2" fill-rule="evenodd" d="M35.5 100L20 100C8.954 100 0 91.046 0 80L0 61.776Q20.044 54 47 54L35.5 100Z"/>'
+        '<path fill="#9B8064" fill-rule="evenodd" d="M0 73.818L0 69.962Q15.525 59.835 26.655 63.74Q39.759 68.338 36.583 88.232L35.014 100L31.786 100L33.417 87.768L33.42 87.747Q36.184 70.475 25.595 66.76Q15.349 63.165 0 73.818ZM0.256 83.209C0.088 82.164 0 81.092 0 80L0 79.253Q11.657 69.873 20.552 72.333Q32.183 75.55 27.562 96.347L27.552 96.394L26.521 100L23.193 100L24.448 95.607Q28.389 77.821 19.698 75.417Q11.745 73.217 0.256 83.209ZM4.216 92.285C3.554 91.435 2.958 90.529 2.438 89.577Q3.788 88.367 5.213 87.353Q10.023 83.929 13.722 84.153Q18.385 84.436 19.131 89.746Q19.674 93.61 17.759 99.876C16.678 99.755 15.624 99.549 14.602 99.263Q16.424 93.475 15.962 90.191Q15.58 87.471 13.528 87.347Q10.958 87.191 7.069 89.96Q5.602 91.004 4.216 92.285Z"/>'
+        '<path fill="#27445D" fill-rule="evenodd" d="M100 45.382L100 80C100 91.046 91.046 100 80 100L35.458 100L46 54Q74.85 50.153 100 45.382Z"/>'
+        '<path fill="#9BACBA" fill-rule="evenodd" d="M49.09 100L43.324 100Q53.223 75.693 78.499 65.487L73.513 51.914L78.487 50.086L83.475 63.663Q91.111 61.135 100 59.755L100 65.122Q92.114 66.406 85.31 68.658L94.526 93.748C93.244 95.102 91.775 96.277 90.16 97.231L80.337 70.492Q58.297 79.504 49.09 100Z"/>'
+        '<path fill="#C1CCD7" fill-rule="evenodd" d="M77.208 100L71.562 100Q65.861 76.519 42.13 68.609L43.87 63.391Q71.189 72.497 77.208 100Z"/>'
+        '<path fill="#FFF7EA" fill-rule="evenodd" d="M0 65.682L0 59.197Q10.638 54.101 21.895 52.293Q29.861 51.014 43.787 51.088Q45.943 51.1 47 51.1Q56.633 51.1 84.143 45.763Q93.787 43.892 100 42.766L100 48.661Q94.074 49.745 85.247 51.457Q57.191 56.9 47 56.9Q45.927 56.9 43.755 56.888Q30.308 56.816 22.815 58.019Q11.064 59.907 0 65.682Z"/>'
+        '<path fill="#FFF7EA" fill-rule="evenodd" d="M33.688 100Q36.813 75.832 43.592 52.685Q50.474 29.185 63.087 0L69.41 0Q56.21 30.237 49.158 54.315Q42.611 76.669 39.537 100L33.688 100Z"/>'
+        "</g>"
+    )
+
+
+def _card_icon_centerline(_t):
+    return (
+        '<g transform="translate(20, 16) scale(0.625)" fill="none" stroke-linecap="round" stroke-linejoin="round">'
+        '<g stroke="#b6c0cb" stroke-width="4.6">'
+        '<path d="M8 39 H18 A4 4 0 0 0 22 35 V29 A20 20 0 0 1 42 9 H56 M8 55 H18 A20 20 0 0 0 38 35 V29 A4 4 0 0 1 42 25 H56"/>'
+        "</g>"
+        '<g stroke="#fa1228" stroke-width="5.2">'
+        '<path d="M8 47 H18 A12 12 0 0 0 30 35 V29 A12 12 0 0 1 42 17 H56"/>'
+        "</g>"
         "</g>"
     )
 
@@ -265,12 +323,48 @@ CARDS = [
         "title": "aerial-survey-flight-planner",
         "lines": [
             "Split UAV survey AOIs into compact flight blocks",
-            "with GCPs, QC, D-RTK bases & DJI Pilot 2 KML.",
+            "with GCPs, QC, D-RTK bases & DJI WPML / KML.",
         ],
         "lang": "Python",
         "lang_color": "#3572A5",
         "meta": ["QGIS 3 & 4", "Desktop", "MIT"],
         "icon": _card_icon_flight_planner,
+    },
+    {
+        "slug": "sort",
+        "title": "SORT",
+        "lines": [
+            "Sort, number & sequence vector features by 21",
+            "spatial, attribute, curve & raster criteria.",
+        ],
+        "lang": "Python",
+        "lang_color": "#3572A5",
+        "meta": ["QGIS 3 & 4", "Desktop", "GPL-2.0"],
+        "icon": _card_icon_sort,
+    },
+    {
+        "slug": "basemap",
+        "title": "BASEMAP",
+        "lines": [
+            "One-click visual basemap gallery for QGIS —",
+            "Esri, Sentinel-2, OSM, vector tiles & Hillshade.",
+        ],
+        "lang": "Python",
+        "lang_color": "#3572A5",
+        "meta": ["QGIS 3 & 4", "GPL-2.0"],
+        "icon": _card_icon_basemap,
+    },
+    {
+        "slug": "centerline",
+        "title": "centerline",
+        "lines": [
+            "Extract connected centerline networks from",
+            "polygons with generalization & junction repair.",
+        ],
+        "lang": "Python",
+        "lang_color": "#3572A5",
+        "meta": ["QGIS 3 & 4", "GPL-3.0"],
+        "icon": _card_icon_centerline,
     },
     {
         "slug": "divide-polygon",
@@ -344,11 +438,11 @@ def render_stack_svg(theme_name):
     t = THEMES[theme_name]
     cols = max(len(r) for r in STACK_ROWS)
     rows = len(STACK_ROWS)
-    logo_size = 42
+    logo_size = 50
     cell_w = 94
-    cell_h = 68
+    cell_h = 76
     gap_x = 10
-    gap_y = 16
+    gap_y = 18
     pad = 4
     w = pad * 2 + cols * cell_w + (cols - 1) * gap_x  # 830px — matches full GitHub column
     h = pad * 2 + rows * cell_h + (rows - 1) * gap_y
@@ -368,7 +462,7 @@ def render_stack_svg(theme_name):
             lx = cx + (cell_w - logo_size) / 2.0
             parts.append(_embed_logo(fn, f"ic{idx}", lx, y, logo_size))
             parts.append(
-                f'  <text x="{cx + cell_w / 2:.1f}" y="{y + logo_size + 18}" text-anchor="middle" '
+                f'  <text x="{cx + cell_w / 2:.1f}" y="{y + logo_size + 19}" text-anchor="middle" '
                 f'fill="{t["label"]}" font-family="{FONT}" font-size="11.5" font-weight="500">{escape(label)}</text>'
             )
     parts.append("</svg>\n")
@@ -377,25 +471,25 @@ def render_stack_svg(theme_name):
 
 def render_card_svg(card, theme_name):
     t = THEMES[theme_name]
-    w, h = 400, 140
+    w, h = 400, 154
 
     lines_svg = [
-        f'  <text x="24" y="{67 + idx * 19}" fill="{t["desc"]}" font-family="{FONT}" font-size="13" font-weight="400">{escape(line)}</text>'
+        f'  <text x="22" y="{78 + idx * 19}" fill="{t["desc"]}" font-family="{FONT}" font-size="13" font-weight="400">{escape(line)}</text>'
         for idx, line in enumerate(card["lines"])
     ]
 
     footer = [
-        f'  <circle cx="29" cy="117" r="5.2" fill="{card["lang_color"]}"/>',
-        f'  <text x="41" y="121" fill="{t["muted"]}" font-family="{FONT}" font-size="12" font-weight="500">{escape(card["lang"])}</text>',
+        f'  <circle cx="27" cy="129" r="5.2" fill="{card["lang_color"]}"/>',
+        f'  <text x="39" y="133" fill="{t["muted"]}" font-family="{FONT}" font-size="12" font-weight="500">{escape(card["lang"])}</text>',
     ]
     mx = 98
     for tag in card["meta"]:
         pw = max(56, int(len(tag) * 6.6) + 16)
         footer.append(
-            f'  <rect x="{mx}" y="106.5" width="{pw}" height="20" rx="10" fill="{t["tile_bg"]}" stroke="{t["tile_border"]}" stroke-width="1"/>'
+            f'  <rect x="{mx}" y="118.5" width="{pw}" height="20" rx="10" fill="{t["tile_bg"]}" stroke="{t["tile_border"]}" stroke-width="1"/>'
         )
         footer.append(
-            f'  <text x="{mx + pw / 2:.1f}" y="120.5" text-anchor="middle" fill="{t["muted"]}" font-family="{FONT}" font-size="11" font-weight="500">{escape(tag)}</text>'
+            f'  <text x="{mx + pw / 2:.1f}" y="132.5" text-anchor="middle" fill="{t["muted"]}" font-family="{FONT}" font-size="11" font-weight="500">{escape(tag)}</text>'
         )
         mx += pw + 8
 
@@ -403,7 +497,7 @@ def render_card_svg(card, theme_name):
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none" role="img" aria-label="{escape(card["title"])}">',
         f'  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="12" stroke="{t["border"]}" stroke-width="1" fill="none"/>',
         f'  {card["icon"](t)}',
-        f'  <text x="54" y="35" fill="{t["title"]}" font-family="{FONT}" font-size="17" font-weight="600">{escape(card["title"])}</text>',
+        f'  <text x="70" y="42" fill="{t["title"]}" font-family="{FONT}" font-size="17" font-weight="600">{escape(card["title"])}</text>',
         *lines_svg,
         *footer,
         "</svg>\n",
