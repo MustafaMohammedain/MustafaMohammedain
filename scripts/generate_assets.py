@@ -239,10 +239,13 @@ def _card_icon_raster_optimizer(_t):
 def _card_icon_flight_planner(_t):
     return (
         '<g transform="translate(20, 16) scale(0.625)">'
-        '<path d="M31 10 H15 Q10.5 10 9.8 14.4 L6.8 49.4 Q6.4 54 11 54.5 L47.5 55.5 Q52 55.6 52.6 51.2 L54 37.5" fill="none" stroke="#b6c0cb" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
-        '<path d="M17.5 45.5 H31 A6.5 6.5 0 0 0 31 32.5 H22 A6.5 6.5 0 0 1 22 19.5 H27.5" fill="none" stroke="#fa1228" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>'
-        '<circle cx="17.5" cy="45.5" r="3.9" fill="#fa1228"/>'
-        '<path d="M61 19.5 C61 17.6 58 16.8 53 16.8 L44.5 6.2 H40.5 L44.7 16.8 H38.5 L35.4 12.7 H32.8 L35 19.5 L32.8 26.3 H35.4 L38.5 22.2 H44.7 L40.5 32.8 H44.5 L53 22.2 C58 22.2 61 21.4 61 19.5 Z" fill="#fa1228" stroke="#fa1228" stroke-width="1" stroke-linejoin="round"/>'
+        '<path d="M29.5 9.5 H14.5 Q10 9.5 9.3 14 L6.5 49.5 Q6.1 54 10.6 54.5 L46.5 55.5 Q50.8 55.6 51.8 52" fill="none" stroke="#b6c0cb" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
+        '<path d="M16 44.5 H26 A6.5 6.5 0 0 0 26 31.5 H20.5 A6.5 6.5 0 0 1 20.5 18.5 H28.5" fill="none" stroke="#fa1228" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>'
+        '<circle cx="16" cy="44.5" r="3.8" fill="#fa1228"/>'
+        '<polygon points="48,20.5 58.5,40.5 51,46.8 36.5,42" fill="#fa1228" fill-opacity="0.16"/>'
+        '<path d="M48 20.5 L36.5 42 M48 20.5 L51 46.8 M48 20.5 L58.5 40.5" fill="none" stroke="#b6c0cb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'
+        '<polygon points="44,35.8 58.5,40.5 51,46.8 36.5,42" fill="#fa1228" fill-opacity="0.28" stroke="#fa1228" stroke-width="3" stroke-linejoin="round"/>'
+        '<path d="M61 15.5 C61 13.8 58.2 13.2 53.8 13.2 L46.5 4.5 H42.8 L46.4 13.2 H40.5 L37.8 9.8 H35.4 L37.3 15.5 L35.4 21.2 H37.8 L40.5 17.8 H46.4 L42.8 26.5 H46.5 L53.8 17.8 C58.2 17.8 61 17.2 61 15.5 Z" fill="#fa1228" stroke="#fa1228" stroke-width="0.8" stroke-linejoin="round"/>'
         "</g>"
     )
 
@@ -266,41 +269,68 @@ def _card_icon_sort(_t):
 
 def _card_icon_basemap(_t):
     return (
-        '<g transform="translate(22, 18) scale(0.36)">'
-        '<path fill="#EDE1CB" fill-rule="evenodd" d="M20 0H80C91.046 0 100 8.954 100 20V80C100 91.046 91.046 100 80 100H20C8.954 100 0 91.046 0 80V20C0 8.954 8.954 0 20 0Z"/>'
-        '<path fill="#6AC0E8" fill-rule="evenodd" d="M100 23.283L100 20C100 8.954 91.046 0 80 0L73.44 0Q77.38 14.89 100 23.283Z"/>'
-        '<path fill="#FFFFFF" fill-rule="evenodd" d="M100 27.71L100 31.313L75.129 25.233L75.748 37.915L72.252 38.085L71.583 24.366L56.584 20.7L57.416 17.3L71.405 20.72L70.394 0L73.898 0L74.951 21.587L100 27.71Z"/>'
-        '<path fill="#E69E08" fill-rule="evenodd" d="M100 37.045L100 43.018Q92.317 45.281 85.364 44.743Q80.208 44.343 72.105 41.586Q64.762 39.087 61.002 39.165Q54.885 39.291 47.628 44.34L44.372 39.66Q53.044 33.628 60.884 33.466Q65.648 33.368 73.941 36.19Q81.364 38.715 85.804 39.06Q92.419 39.572 100 37.045Z"/>'
-        '<path fill="#4A6327" fill-rule="evenodd" d="M64.069 0L47 55L0 63.46L0 20C0 8.954 8.954 0 20 0L64.069 0L64.069 0Z"/>'
-        '<path fill="#C79450" fill-rule="evenodd" d="M28.125 0L30 5L0.454 15.744C2.404 6.743 10.414 0 20 0L28.125 0Z"/>'
-        '<path fill="#879436" fill-rule="evenodd" d="M0 20L35 6L39 21L6 26L0 20Z"/>'
-        '<path fill="#ECB766" fill-rule="evenodd" d="M52.5 0L37 4L39 20L58 14L65.778 0L52.5 0Z"/>'
-        '<path fill="#9BA820" fill-rule="evenodd" d="M60 15L39 22L42 34L50 36L60 15Z"/>'
-        '<path fill="#638326" fill-rule="evenodd" d="M0 30L0 64L44 62L49 44L0 30Z"/>'
-        '<path fill="#E6AC5F" fill-rule="evenodd" d="M0 58L0 34.467L13 31L26 45L0 58Z"/>'
-        '<path fill="#334F23" fill-rule="evenodd" d="M0 30.615L0 20C0 19.147 0.053 18.307 0.157 17.482Q6.485 16.465 12.238 18.339Q17.766 20.141 26.424 26.971Q32.974 32.138 36.739 33.96Q42.724 36.856 49.772 36.604L50.228 49.396Q40.007 49.761 31.164 45.482Q26.142 43.052 18.496 37.02Q11.63 31.604 8.273 30.51Q4.619 29.319 0 30.615Z"/>'
-        '<path fill="#C1BB73" fill-rule="evenodd" d="M0 28.751L0 20C0 19.777 0.004 19.556 0.011 19.335Q6.156 18.251 11.681 20.051Q16.903 21.753 25.309 28.384Q32.013 33.673 35.955 35.58Q42.342 38.671 49.836 38.403L50.164 47.597Q40.389 47.946 31.948 43.862Q27.103 41.517 19.611 35.607Q12.493 29.992 8.83 28.798Q4.855 27.503 0 28.751Z"/>'
-        '<path fill="#006F7B" fill-rule="evenodd" d="M0 27.823L0 20.252Q6.02 19.153 11.402 20.907Q16.471 22.559 24.752 29.091Q31.533 34.44 35.563 36.39Q42.151 39.578 49.868 39.302L50.132 46.698Q40.58 47.039 32.34 43.052Q27.583 40.75 20.168 34.901Q12.924 29.186 9.109 27.943Q4.976 26.596 0 27.823Z"/>'
-        '<path fill="#EFE3D2" fill-rule="evenodd" d="M35.5 100L20 100C8.954 100 0 91.046 0 80L0 61.776Q20.044 54 47 54L35.5 100Z"/>'
-        '<path fill="#9B8064" fill-rule="evenodd" d="M0 73.818L0 69.962Q15.525 59.835 26.655 63.74Q39.759 68.338 36.583 88.232L35.014 100L31.786 100L33.417 87.768L33.42 87.747Q36.184 70.475 25.595 66.76Q15.349 63.165 0 73.818ZM0.256 83.209C0.088 82.164 0 81.092 0 80L0 79.253Q11.657 69.873 20.552 72.333Q32.183 75.55 27.562 96.347L27.552 96.394L26.521 100L23.193 100L24.448 95.607Q28.389 77.821 19.698 75.417Q11.745 73.217 0.256 83.209ZM4.216 92.285C3.554 91.435 2.958 90.529 2.438 89.577Q3.788 88.367 5.213 87.353Q10.023 83.929 13.722 84.153Q18.385 84.436 19.131 89.746Q19.674 93.61 17.759 99.876C16.678 99.755 15.624 99.549 14.602 99.263Q16.424 93.475 15.962 90.191Q15.58 87.471 13.528 87.347Q10.958 87.191 7.069 89.96Q5.602 91.004 4.216 92.285Z"/>'
-        '<path fill="#27445D" fill-rule="evenodd" d="M100 45.382L100 80C100 91.046 91.046 100 80 100L35.458 100L46 54Q74.85 50.153 100 45.382Z"/>'
-        '<path fill="#9BACBA" fill-rule="evenodd" d="M49.09 100L43.324 100Q53.223 75.693 78.499 65.487L73.513 51.914L78.487 50.086L83.475 63.663Q91.111 61.135 100 59.755L100 65.122Q92.114 66.406 85.31 68.658L94.526 93.748C93.244 95.102 91.775 96.277 90.16 97.231L80.337 70.492Q58.297 79.504 49.09 100Z"/>'
-        '<path fill="#C1CCD7" fill-rule="evenodd" d="M77.208 100L71.562 100Q65.861 76.519 42.13 68.609L43.87 63.391Q71.189 72.497 77.208 100Z"/>'
-        '<path fill="#FFF7EA" fill-rule="evenodd" d="M0 65.682L0 59.197Q10.638 54.101 21.895 52.293Q29.861 51.014 43.787 51.088Q45.943 51.1 47 51.1Q56.633 51.1 84.143 45.763Q93.787 43.892 100 42.766L100 48.661Q94.074 49.745 85.247 51.457Q57.191 56.9 47 56.9Q45.927 56.9 43.755 56.888Q30.308 56.816 22.815 58.019Q11.064 59.907 0 65.682Z"/>'
-        '<path fill="#FFF7EA" fill-rule="evenodd" d="M33.688 100Q36.813 75.832 43.592 52.685Q50.474 29.185 63.087 0L69.41 0Q56.21 30.237 49.158 54.315Q42.611 76.669 39.537 100L33.688 100Z"/>'
+        '<svg x="22" y="18" width="36" height="36" viewBox="0 0 100 100">'
+        "<defs>"
+        '<clipPath id="bm_sq"><rect x="0" y="0" width="100" height="100" rx="20" ry="20"/></clipPath>'
+        '<clipPath id="bm_q_tl"><path d="M 0 0 L 64 0 C 56 32, 51.5 48, 50.5 51 C 34 53, 17 55, 0 58 Z"/></clipPath>'
+        '<clipPath id="bm_q_tr"><path d="M 64 0 L 100 0 L 100 44 C 84 46.5, 67 49, 50.5 51 C 51.5 48, 56 32, 64 0 Z"/></clipPath>'
+        '<clipPath id="bm_q_bl"><path d="M 0 58 C 17 55, 34 53, 50.5 51 C 47 64, 43 82, 39 100 L 0 100 Z"/></clipPath>'
+        '<clipPath id="bm_q_br"><path d="M 50.5 51 C 67 49, 84 46.5, 100 44 L 100 100 L 39 100 C 43 82, 47 64, 50.5 51 Z"/></clipPath>'
+        "</defs>"
+        '<g clip-path="url(#bm_sq)">'
+        '<g clip-path="url(#bm_q_tl)">'
+        '<rect x="0" y="0" width="66" height="60" fill="#C5945A"/>'
+        '<polygon points="34,0 64,0 56,22 28,28" fill="#E7B45F"/>'
+        '<polygon points="22,18 42,14 48,32 28,36" fill="#7D9E28"/>'
+        '<polygon points="38,24 56,20 52,40 34,42" fill="#5E8A22"/>'
+        '<polygon points="0,34 26,38 22,56 0,58" fill="#E7B45F"/>'
+        '<polygon points="18,46 38,44 36,55 16,58" fill="#5E8A22"/>'
+        '<path d="M -2 29 C 14 27, 23 34, 30 41 C 37 47, 45 48, 56 46" fill="none" stroke="#0E7B90" stroke-width="9" stroke-linecap="round"/>'
+        '<circle cx="14" cy="20" r="5" fill="#467320"/>'
+        '<circle cx="22" cy="18" r="4.5" fill="#6C9828"/>'
+        '<circle cx="42" cy="36" r="5" fill="#467320"/>'
+        '<circle cx="12" cy="40" r="4.5" fill="#467320"/>'
+        '<circle cx="26" cy="49" r="4.5" fill="#6C9828"/>'
         "</g>"
+        '<g clip-path="url(#bm_q_tr)">'
+        '<rect x="48" y="0" width="52" height="54" fill="#EFE6D6"/>'
+        '<path d="M 71 0 C 76 16, 86 24, 100 28 L 100 0 Z" fill="#4CAEE8"/>'
+        '<path d="M 47 47 C 60 45, 68 35, 73 24 C 78 16, 84 14, 92 14" fill="none" stroke="#4CAEE8" stroke-width="8" stroke-linecap="round"/>'
+        '<path d="M 68 0 L 74 48" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>'
+        '<path d="M 55 23 L 100 33" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>'
+        '<path d="M 51 42 C 60 36, 70 39, 75 51" fill="none" stroke="#DA8D08" stroke-width="7.5" stroke-linecap="round"/>'
+        "</g>"
+        '<g clip-path="url(#bm_q_bl)">'
+        '<rect x="0" y="48" width="54" height="52" fill="#EFE4D1"/>'
+        '<path d="M -2 71 C 14 60, 31 61, 37 74 C 41 83, 39 92, 36 102" fill="none" stroke="#8C6A4A" stroke-width="4.2" stroke-linecap="round"/>'
+        '<path d="M -2 82 C 11 72, 24 74, 28 84 C 31 91, 29 97, 26 102" fill="none" stroke="#8C6A4A" stroke-width="4.2" stroke-linecap="round"/>'
+        '<path d="M 4 94 C 11 86, 19 88, 20 96 C 21 99, 20 101, 19 102" fill="none" stroke="#8C6A4A" stroke-width="4.2" stroke-linecap="round"/>'
+        "</g>"
+        '<g clip-path="url(#bm_q_br)">'
+        '<rect x="38" y="42" width="62" height="58" fill="#183952"/>'
+        '<path d="M 74 47 C 79 62, 85 80, 91 102" fill="none" stroke="#A4B8CA" stroke-width="7.5" stroke-linecap="round"/>'
+        '<path d="M 45 102 C 53 76, 70 64, 102 58" fill="none" stroke="#96AEBF" stroke-width="6.5" stroke-linecap="round"/>'
+        '<path d="M 43 65 C 62 70, 71 83, 75 102" fill="none" stroke="#96AEBF" stroke-width="6.5" stroke-linecap="round"/>'
+        "</g>"
+        '<path d="M 64 0 C 56 32, 47 64, 39 100" fill="none" stroke="#F6F1E7" stroke-width="6.5" stroke-linecap="butt"/>'
+        '<path d="M 0 58 C 34 52, 68 49, 100 44" fill="none" stroke="#F6F1E7" stroke-width="6.5" stroke-linecap="butt"/>'
+        '<rect x="0.8" y="0.8" width="98.4" height="98.4" rx="19.2" ry="19.2" fill="none" stroke="#162838" stroke-opacity="0.22" stroke-width="1.6"/>'
+        "</g>"
+        "</svg>"
     )
 
 
 def _card_icon_centerline(_t):
     return (
         '<g transform="translate(20, 16) scale(0.625)" fill="none" stroke-linecap="round" stroke-linejoin="round">'
-        '<g stroke="#b6c0cb" stroke-width="4.6">'
-        '<path d="M8 39 H18 A4 4 0 0 0 22 35 V29 A20 20 0 0 1 42 9 H56 M8 55 H18 A20 20 0 0 0 38 35 V29 A4 4 0 0 1 42 25 H56"/>'
+        '<path d="M25 25 L39 39" stroke="#b6c0cb" stroke-width="2.4" stroke-opacity="0.65"/>'
+        '<g stroke="#b6c0cb" stroke-width="3.8">'
+        '<path d="M9 41 L41 9 M23 55 L55 23"/>'
         "</g>"
-        '<g stroke="#fa1228" stroke-width="5.2">'
-        '<path d="M8 47 H18 A12 12 0 0 0 30 35 V29 A12 12 0 0 1 42 17 H56"/>'
-        "</g>"
+        '<circle cx="25" cy="25" r="3.4" fill="#b6c0cb"/>'
+        '<circle cx="39" cy="39" r="3.4" fill="#b6c0cb"/>'
+        '<path d="M11 53 L53 11" stroke="#fa1228" stroke-width="5.2"/>'
+        '<circle cx="32" cy="32" r="4.4" fill="#fa1228"/>'
         "</g>"
     )
 
@@ -308,7 +338,7 @@ def _card_icon_centerline(_t):
 CARDS = [
     {
         "slug": "raster-optimizer",
-        "title": "raster_optimizer",
+        "title": "Raster_Optimizer",
         "lines": [
             "Create Cloud Optimized GeoTIFFs (COGs) & compress",
             "rasters with up to 90% storage savings.",
@@ -320,7 +350,7 @@ CARDS = [
     },
     {
         "slug": "aerial-survey-flight-planner",
-        "title": "aerial-survey-flight-planner",
+        "title": "Aerial-Survey-Flight-Planner",
         "lines": [
             "Split UAV survey AOIs into compact flight blocks",
             "with GCPs, QC, D-RTK bases & DJI WPML / KML.",
@@ -343,20 +373,8 @@ CARDS = [
         "icon": _card_icon_sort,
     },
     {
-        "slug": "basemap",
-        "title": "BASEMAP",
-        "lines": [
-            "One-click visual basemap gallery for QGIS —",
-            "Esri, Sentinel-2, OSM, vector tiles & Hillshade.",
-        ],
-        "lang": "Python",
-        "lang_color": "#3572A5",
-        "meta": ["QGIS 3 & 4", "GPL-2.0"],
-        "icon": _card_icon_basemap,
-    },
-    {
         "slug": "centerline",
-        "title": "centerline",
+        "title": "Centerline",
         "lines": [
             "Extract connected centerline networks from",
             "polygons with generalization & junction repair.",
@@ -368,7 +386,7 @@ CARDS = [
     },
     {
         "slug": "divide-polygon",
-        "title": "divide-polygon",
+        "title": "Divide-Polygon",
         "lines": [
             "Equal-area 2D compact blocks & 1D parallel strips",
             "for QGIS 3 & 4 — auto-angle, zones & any CRS.",
@@ -380,7 +398,7 @@ CARDS = [
     },
     {
         "slug": "dms-dd-converter",
-        "title": "dms-dd-converter",
+        "title": "DMS-DD-Converter",
         "lines": [
             "Exact DMS, DDM & Decimal Degrees conversion in a",
             "QGIS dock panel, Processing tools & desktop app.",
@@ -392,7 +410,7 @@ CARDS = [
     },
     {
         "slug": "raster-shifter",
-        "title": "raster-shifter",
+        "title": "Raster-Shifter",
         "lines": [
             "Shift rasters horizontally (X/Y, lossless COG/TIF)",
             "and apply constant vertical (Z) offsets to DEMs.",
@@ -401,6 +419,18 @@ CARDS = [
         "lang_color": "#3572A5",
         "meta": ["QGIS 3 & 4", "GPL-2.0"],
         "icon": _card_icon_raster_shifter,
+    },
+    {
+        "slug": "basemap",
+        "title": "BASEMAP",
+        "lines": [
+            "One-click visual basemap gallery for QGIS —",
+            "Esri, Sentinel-2, OSM, vector tiles & Hillshade.",
+        ],
+        "lang": "Python",
+        "lang_color": "#3572A5",
+        "meta": ["QGIS 3 & 4", "GPL-2.0"],
+        "icon": _card_icon_basemap,
     },
 ]
 
