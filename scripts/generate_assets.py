@@ -29,13 +29,13 @@ FONT = "'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, Helvetica, Arial,
 THEMES = {
     "light": {
         "tile_bg": "#f6f8fa",
-        "border": "#e1e4e8",
+        "border": "#d8dee4",
         "tile_border": "#d8dee4",
-        "title": "#0d9488",
-        "desc": "#416368",
+        "title": "#1f2328",
+        "desc": "#4b5563",
         "muted": "#57606a",
         "label": "#24292f",
-        "accent": "#0d9488",
+        "accent": "#dc143c",
         "btn_bg": "#ffffff",
         "btn_border": "#d0d7de",
         "btn_text": "#24292f",
@@ -44,40 +44,46 @@ THEMES = {
         "tile_bg": "#161b22",
         "border": "#30363d",
         "tile_border": "#30363d",
-        "title": "#2dd4bf",
+        "title": "#e6edf3",
         "desc": "#94a3b8",
         "muted": "#8b949e",
         "label": "#c9d1d9",
-        "accent": "#14b8a6",
+        "accent": "#f43f5e",
         "btn_bg": "#161b22",
         "btn_border": "#30363d",
         "btn_text": "#c9d1d9",
     },
 }
 
-# 2 balanced rows x 8 official logos — full names, unboxed directly on canvas
-# Each entry: (display_label, file_for_light, file_for_dark_or_None)
-STACK_ROWS = [
-    [
-        ("Pix4D", "pix4d.svg", None),
-        ("Metashape", "metashape.svg", None),
-        ("ArcGIS Pro", "arcgis-pro.svg", None),
-        ("QGIS", "qgis.svg", None),
-        ("RealityScan", "realityscan-light.png", "realityscan-dark.png"),
-        ("CloudCompare", "cloudcompare.png", None),
-        ("TerraSolid", "terrasolid.png", None),
-        ("Leica Infinity", "leica-infinity.png", None),
-    ],
-    [
-        ("Python", "python.svg", None),
-        ("PostgreSQL", "postgresql.svg", None),
-        ("GeoServer", "geoserver.png", None),
-        ("FME", "fme.png", None),
-        ("RIEGL", "riegl.png", None),
-        ("POSPac", "pospac.png", None),
-        ("Git", "git.svg", None),
-        ("GitHub Actions", "githubactions.svg", None),
-    ],
+# 2 domain-grouped rows x 8 official logos — full names, unboxed directly on canvas
+# Each group: (header_label, [(display_label, file_for_light, file_for_dark_or_None), ...])
+STACK_GROUPS = [
+    (
+        "PHOTOGRAMMETRY  \u00b7  LIDAR  \u00b7  SURVEY",
+        [
+            ("Pix4D", "pix4d.svg", None),
+            ("Metashape", "metashape.svg", None),
+            ("RealityScan", "realityscan-light.png", "realityscan-dark.png"),
+            ("CloudCompare", "cloudcompare.png", None),
+            ("TerraSolid", "terrasolid.png", None),
+            ("RIEGL", "riegl.png", None),
+            ("POSPac", "pospac.png", None),
+            ("Leica Infinity", "leica-infinity.png", None),
+        ],
+    ),
+    (
+        "GIS  \u00b7  SPATIAL DB  \u00b7  AUTOMATION",
+        [
+            ("QGIS", "qgis.svg", None),
+            ("ArcGIS Pro", "arcgis-pro.svg", None),
+            ("Python", "python.svg", None),
+            ("PostgreSQL", "postgresql.svg", None),
+            ("GeoServer", "geoserver.png", None),
+            ("FME", "fme.png", None),
+            ("Git", "git.svg", None),
+            ("GitHub Actions", "githubactions.svg", None),
+        ],
+    ),
 ]
 
 
@@ -338,7 +344,8 @@ def _card_icon_centerline(_t):
 CARDS = [
     {
         "slug": "raster-optimizer",
-        "title": "Raster_Optimizer",
+        "title": "Raster Optimizer",
+        "version": "v1.0.6",
         "lines": [
             "Create Cloud Optimized GeoTIFFs (COGs) & compress",
             "rasters with up to 90% storage savings.",
@@ -350,7 +357,8 @@ CARDS = [
     },
     {
         "slug": "aerial-survey-flight-planner",
-        "title": "Aerial-Survey-Flight-Planner",
+        "title": "Aerial Survey Flight Planner",
+        "version": "v1.1.0",
         "lines": [
             "Split UAV survey AOIs into compact flight blocks",
             "with GCPs, QC, D-RTK bases & DJI WPML / KML.",
@@ -363,6 +371,7 @@ CARDS = [
     {
         "slug": "sort",
         "title": "SORT",
+        "version": "v0.1.0",
         "lines": [
             "Sort, number & sequence vector features by 21",
             "spatial, attribute, curve & raster criteria.",
@@ -375,6 +384,7 @@ CARDS = [
     {
         "slug": "centerline",
         "title": "Centerline",
+        "version": "v1.0.1",
         "lines": [
             "Extract connected centerline networks from",
             "polygons with generalization & junction repair.",
@@ -386,7 +396,8 @@ CARDS = [
     },
     {
         "slug": "divide-polygon",
-        "title": "Divide-Polygon",
+        "title": "Divide Polygon",
+        "version": "v1.1.0",
         "lines": [
             "Equal-area 2D compact blocks & 1D parallel strips",
             "for QGIS 3 & 4 — auto-angle, zones & any CRS.",
@@ -398,7 +409,8 @@ CARDS = [
     },
     {
         "slug": "dms-dd-converter",
-        "title": "DMS-DD-Converter",
+        "title": "DMS-DD Converter",
+        "version": "v1.0.0",
         "lines": [
             "Exact DMS, DDM & Decimal Degrees conversion in a",
             "QGIS dock panel, Processing tools & desktop app.",
@@ -410,7 +422,8 @@ CARDS = [
     },
     {
         "slug": "raster-shifter",
-        "title": "Raster-Shifter",
+        "title": "Raster Shifter",
+        "version": "v1.0.1",
         "lines": [
             "Shift rasters horizontally (X/Y, lossless COG/TIF)",
             "and apply constant vertical (Z) offsets to DEMs.",
@@ -423,6 +436,7 @@ CARDS = [
     {
         "slug": "basemap",
         "title": "BASEMAP",
+        "version": "v1.0.1",
         "lines": [
             "One-click visual basemap gallery for QGIS —",
             "Esri, Sentinel-2, OSM, vector tiles & Hillshade.",
@@ -466,16 +480,17 @@ def render_qgis_cta(theme_name):
 
 def render_stack_svg(theme_name):
     t = THEMES[theme_name]
-    cols = max(len(r) for r in STACK_ROWS)
-    rows = len(STACK_ROWS)
+    cols = max(len(items) for _, items in STACK_GROUPS)
     logo_size = 50
     cell_w = 94
-    cell_h = 76
     gap_x = 10
-    gap_y = 18
     pad = 4
     w = pad * 2 + cols * cell_w + (cols - 1) * gap_x  # 830px — matches full GitHub column
-    h = pad * 2 + rows * cell_h + (rows - 1) * gap_y
+    band_h = 105  # header + divider + 50px logo + label
+    band_gap = 24
+    pad_top = 6
+    pad_bottom = 8
+    h = pad_top + len(STACK_GROUPS) * band_h + (len(STACK_GROUPS) - 1) * band_gap + pad_bottom
 
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
@@ -483,16 +498,26 @@ def render_stack_svg(theme_name):
         f'aria-label="Core Geomatics and Geospatial Stack">',
     ]
     idx = 0
-    for r_idx, row in enumerate(STACK_ROWS):
-        y = pad + r_idx * (cell_h + gap_y)
+    for g_idx, (group_label, row) in enumerate(STACK_GROUPS):
+        by = pad_top + g_idx * (band_h + band_gap)
+        parts.append(f'  <circle cx="{pad + 4}" cy="{by + 7.5}" r="2.5" fill="{t["accent"]}"/>')
+        parts.append(
+            f'  <text x="{pad + 14}" y="{by + 11}" fill="{t["muted"]}" font-family="{FONT}" '
+            f'font-size="11" font-weight="600" letter-spacing="0.9">{escape(group_label)}</text>'
+        )
+        parts.append(
+            f'  <line x1="{pad}" y1="{by + 19}" x2="{w - pad}" y2="{by + 19}" '
+            f'stroke="{t["border"]}" stroke-width="1"/>'
+        )
+        ly = by + 31
         for c_idx, (label, light_fn, dark_fn) in enumerate(row):
             idx += 1
             fn = dark_fn if (theme_name == "dark" and dark_fn) else light_fn
             cx = pad + c_idx * (cell_w + gap_x)
             lx = cx + (cell_w - logo_size) / 2.0
-            parts.append(_embed_logo(fn, f"ic{idx}", lx, y, logo_size))
+            parts.append(_embed_logo(fn, f"ic{idx}", lx, ly, logo_size))
             parts.append(
-                f'  <text x="{cx + cell_w / 2:.1f}" y="{y + logo_size + 19}" text-anchor="middle" '
+                f'  <text x="{cx + cell_w / 2:.1f}" y="{ly + logo_size + 19}" text-anchor="middle" '
                 f'fill="{t["label"]}" font-family="{FONT}" font-size="11.5" font-weight="500">{escape(label)}</text>'
             )
     parts.append("</svg>\n")
@@ -502,6 +527,16 @@ def render_stack_svg(theme_name):
 def render_card_svg(card, theme_name):
     t = THEMES[theme_name]
     w, h = 400, 154
+
+    version_svg = []
+    if card.get("version"):
+        ver = card["version"]
+        vw = max(48, int(len(ver) * 6.5) + 14)
+        vx = w - vw - 16
+        version_svg = [
+            f'  <rect x="{vx}" y="24" width="{vw}" height="20" rx="10" fill="{t["tile_bg"]}" stroke="{t["tile_border"]}" stroke-width="1"/>',
+            f'  <text x="{vx + vw / 2:.1f}" y="37.5" text-anchor="middle" fill="{t["muted"]}" font-family="{FONT}" font-size="11" font-weight="500">{escape(ver)}</text>',
+        ]
 
     lines_svg = [
         f'  <text x="22" y="{78 + idx * 19}" fill="{t["desc"]}" font-family="{FONT}" font-size="13" font-weight="400">{escape(line)}</text>'
@@ -526,8 +561,10 @@ def render_card_svg(card, theme_name):
     return "\n".join([
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none" role="img" aria-label="{escape(card["title"])}">',
         f'  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="12" stroke="{t["border"]}" stroke-width="1" fill="none"/>',
+        f'  <rect x="1" y="16" width="3" height="28" rx="1.5" fill="{t["accent"]}"/>',
         f'  {card["icon"](t)}',
-        f'  <text x="70" y="42" fill="{t["title"]}" font-family="{FONT}" font-size="17" font-weight="600">{escape(card["title"])}</text>',
+        f'  <text x="70" y="40" fill="{t["title"]}" font-family="{FONT}" font-size="16" font-weight="600">{escape(card["title"])}</text>',
+        *version_svg,
         *lines_svg,
         *footer,
         "</svg>\n",
