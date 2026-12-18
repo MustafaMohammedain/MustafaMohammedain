@@ -468,14 +468,13 @@ CARDS = [
         "qgis_name": "Raster Optimizer",
         "icon_box": (20, 16, 40),
         "title": "Raster Optimizer",
-        "version": "v1.0.6",
         "lines": [
             "Create Cloud Optimized GeoTIFFs (COGs) & compress",
             "rasters with up to 90% storage savings.",
         ],
         "lang": "Python",
         "lang_color": "#3572A5",
-        "meta": ["QGIS 3 & 4", "Desktop", "MIT"],
+        "meta": ["Desktop", "QGIS", "RustGIS", "MIT"],
         "icon": _card_icon_raster_optimizer,
     },
     {
@@ -485,14 +484,13 @@ CARDS = [
         "qgis_name": "Aerial Survey Flight Planner",
         "icon_box": (20, 16, 40),
         "title": "Aerial Survey Flight Planner",
-        "version": "v1.1.0",
         "lines": [
             "Split UAV survey AOIs into compact flight blocks",
             "with GCPs, QC, D-RTK bases & DJI WPML / KML.",
         ],
         "lang": "Python",
         "lang_color": "#3572A5",
-        "meta": ["QGIS 3 & 4", "Desktop", "MIT"],
+        "meta": ["Desktop", "QGIS", "RustGIS", "MIT"],
         "icon": _card_icon_flight_planner,
     },
     {
@@ -502,14 +500,13 @@ CARDS = [
         "qgis_name": "SORT",
         "icon_box": (20, 16, 40),
         "title": "SORT",
-        "version": "v0.1.0",
         "lines": [
             "Sort, number & sequence vector features by 21",
             "spatial, attribute, curve & raster criteria.",
         ],
         "lang": "Python",
         "lang_color": "#3572A5",
-        "meta": ["QGIS 3 & 4", "Desktop", "GPL-2.0"],
+        "meta": ["Desktop", "QGIS", "GPL-2.0"],
         "icon": _card_icon_sort,
     },
     {
@@ -519,14 +516,13 @@ CARDS = [
         "qgis_name": "Centerline",
         "icon_box": (20, 16, 40),
         "title": "Centerline",
-        "version": "v1.0.1",
         "lines": [
             "Extract connected centerline networks from",
             "polygons with generalization & junction repair.",
         ],
         "lang": "Python",
         "lang_color": "#3572A5",
-        "meta": ["QGIS 3 & 4", "GPL-3.0"],
+        "meta": ["QGIS", "GPL-3.0"],
         "icon": _card_icon_centerline,
     },
     {
@@ -536,14 +532,13 @@ CARDS = [
         "qgis_name": "Divide Polygon",
         "icon_box": (20, 16, 40),
         "title": "Divide Polygon",
-        "version": "v1.1.0",
         "lines": [
             "Equal-area 2D compact blocks & 1D parallel strips",
             "for QGIS 3 & 4 — auto-angle, zones & any CRS.",
         ],
         "lang": "Python",
         "lang_color": "#3572A5",
-        "meta": ["QGIS 3 & 4", "GPL-3.0"],
+        "meta": ["QGIS", "GPL-3.0"],
         "icon": _card_icon_divide_polygon,
     },
     {
@@ -553,14 +548,13 @@ CARDS = [
         "qgis_name": "DMS-DD Converter",
         "icon_box": (20, 16, 40),
         "title": "DMS-DD Converter",
-        "version": "v1.0.0",
         "lines": [
             "Exact DMS, DDM & Decimal Degrees conversion in a",
             "QGIS dock panel, Processing tools & desktop app.",
         ],
         "lang": "Python",
         "lang_color": "#3572A5",
-        "meta": ["QGIS 3 & 4", "Desktop", "MIT"],
+        "meta": ["Desktop", "QGIS", "MIT"],
         "icon": _card_icon_dms_converter,
     },
     {
@@ -570,14 +564,13 @@ CARDS = [
         "qgis_name": "Raster Shifter",
         "icon_box": (20, 16, 40),
         "title": "Raster Shifter",
-        "version": "v1.0.1",
         "lines": [
             "Shift rasters horizontally (X/Y, lossless COG/TIF)",
             "and apply constant vertical (Z) offsets to DEMs.",
         ],
         "lang": "Python",
         "lang_color": "#3572A5",
-        "meta": ["QGIS 3 & 4", "GPL-2.0"],
+        "meta": ["Desktop", "QGIS", "GPL-2.0"],
         "icon": _card_icon_raster_shifter,
     },
     {
@@ -587,14 +580,13 @@ CARDS = [
         "qgis_name": "BASEMAP",
         "icon_box": (22, 18, 36),
         "title": "BASEMAP",
-        "version": "v1.0.1",
         "lines": [
             "One-click visual basemap gallery for QGIS —",
             "Esri, Sentinel-2, OSM, vector tiles & Hillshade.",
         ],
         "lang": "Python",
         "lang_color": "#3572A5",
-        "meta": ["QGIS 3 & 4", "GPL-2.0"],
+        "meta": ["QGIS", "GPL-2.0"],
         "icon": _card_icon_basemap,
     },
 ]
@@ -653,9 +645,8 @@ def render_stack_svg(theme_name):
     idx = 0
     for g_idx, (group_label, row) in enumerate(STACK_GROUPS):
         by = pad_top + g_idx * (band_h + band_gap)
-        parts.append(f'  <circle cx="{pad + 4}" cy="{by + 7.5}" r="2.5" fill="{t["accent"]}"/>')
         parts.append(
-            f'  <text x="{pad + 14}" y="{by + 11}" fill="{t["muted"]}" font-family="{FONT}" '
+            f'  <text x="{pad}" y="{by + 11}" fill="{t["muted"]}" font-family="{FONT}" '
             f'font-size="11" font-weight="600" letter-spacing="0.9">{escape(group_label)}</text>'
         )
         parts.append(
@@ -692,16 +683,6 @@ def render_card_svg(card, theme_name, downloads=None):
     else:
         icon_markup = card["icon"](t)
 
-    version_svg = []
-    if card.get("version"):
-        ver = card["version"]
-        vw = max(48, int(len(ver) * 6.5) + 14)
-        vx = w - vw - 16
-        version_svg = [
-            f'  <rect x="{vx}" y="24" width="{vw}" height="20" rx="10" fill="{t["tile_bg"]}" stroke="{t["tile_border"]}" stroke-width="1"/>',
-            f'  <text x="{vx + vw / 2:.1f}" y="37.5" text-anchor="middle" fill="{t["muted"]}" font-family="{FONT}" font-size="11" font-weight="500">{escape(ver)}</text>',
-        ]
-
     lines_svg = [
         f'  <text x="22" y="{78 + idx * 19}" fill="{t["desc"]}" font-family="{FONT}" font-size="13" font-weight="400">{escape(line)}</text>'
         for idx, line in enumerate(card["lines"])
@@ -711,16 +692,16 @@ def render_card_svg(card, theme_name, downloads=None):
         f'  <circle cx="27" cy="129" r="5.2" fill="{card["lang_color"]}"/>',
         f'  <text x="39" y="133" fill="{t["muted"]}" font-family="{FONT}" font-size="12" font-weight="500">{escape(card["lang"])}</text>',
     ]
-    mx = 98
+    mx = 94
     for tag in card["meta"]:
-        pw = max(56, int(len(tag) * 6.6) + 16)
+        pw = max(44, int(len(tag) * 6.4) + 16)
         footer.append(
             f'  <rect x="{mx}" y="118.5" width="{pw}" height="20" rx="10" fill="{t["tile_bg"]}" stroke="{t["tile_border"]}" stroke-width="1"/>'
         )
         footer.append(
             f'  <text x="{mx + pw / 2:.1f}" y="132.5" text-anchor="middle" fill="{t["muted"]}" font-family="{FONT}" font-size="11" font-weight="500">{escape(tag)}</text>'
         )
-        mx += pw + 8
+        mx += pw + 6
 
     if isinstance(downloads, int) and downloads > 0:
         dl_text = f"{downloads:,}" if downloads < 10000 else f"{downloads / 1000:.1f}k"
@@ -736,10 +717,8 @@ def render_card_svg(card, theme_name, downloads=None):
     return "\n".join([
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none" role="img" aria-label="{escape(card["title"])}">',
         f'  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="12" stroke="{t["border"]}" stroke-width="1" fill="none"/>',
-        f'  <rect x="1" y="16" width="3" height="28" rx="1.5" fill="{t["accent"]}"/>',
         f'  {icon_markup}',
-        f'  <text x="70" y="40" fill="{t["title"]}" font-family="{FONT}" font-size="16" font-weight="600">{escape(card["title"])}</text>',
-        *version_svg,
+        f'  <text x="70" y="42" fill="{t["title"]}" font-family="{FONT}" font-size="17" font-weight="600">{escape(card["title"])}</text>',
         *lines_svg,
         *footer,
         "</svg>\n",
