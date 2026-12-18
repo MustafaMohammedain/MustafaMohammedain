@@ -15,11 +15,13 @@ Produces:
 
 import argparse
 import base64
+import hashlib
 from html import escape
 from html.parser import HTMLParser
 import json
 import os
 import re
+import shutil
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -28,10 +30,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS_DIR = os.path.join(ROOT, "assets")
 LOGOS_DIR = os.path.join(ASSETS_DIR, "logos")
 CARDS_DIR = os.path.join(ASSETS_DIR, "cards")
+LIVE_DIR = os.path.join(ASSETS_DIR, "live")
 CARD_ICONS_DIR = os.path.join(ASSETS_DIR, "card-icons")
 METRICS_PATH = os.path.join(ASSETS_DIR, "metrics.json")
 README_PATH = os.path.join(ROOT, "README.md")
 QGIS_AUTHOR_URL = "https://plugins.qgis.org/plugins/author/Mustafa%20Mohammedain/"
+QGIS_XML_URL = "https://plugins.qgis.org/plugins/plugins.xml?qgis=3.40"
 GITHUB_OWNER = "MustafaMohammedain"
 
 FONT = "'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, Helvetica, Arial, sans-serif"
@@ -185,7 +189,7 @@ def _fetch_text(url, timeout=20):
 
 
 class _QgisTableParser(HTMLParser):
-    """Parse (plugin_name, download_count) rows from the QGIS author plugins table."""
+    """Parse (cell_text, hrefs) rows from the QGIS author plugins table."""
 
     def __init__(self):
         super().__init__()
@@ -194,6 +198,7 @@ class _QgisTableParser(HTMLParser):
         self._in_td = False
         self._cur_row = []
         self._cur_cell = []
+        self._cur_hrefs = []
 
     def handle_starttag(self, tag, attrs):
         if tag == "tr":
@@ -202,11 +207,17 @@ class _QgisTableParser(HTMLParser):
         elif tag == "td" and self._in_tr:
             self._in_td = True
             self._cur_cell = []
+            self._cur_hrefs = []
+        elif tag == "a" and self._in_td:
+            for k, v in attrs:
+                if k == "href" and v:
+                    self._cur_hrefs.append(v)
 
     def handle_endtag(self, tag):
         if tag == "td" and self._in_td:
             self._in_td = False
-            self._cur_row.append(" ".join("".join(self._cur_cell).split()))
+            text = " ".join("".join(self._cur_cell).split())
+            self._cur_row.append((text, list(self._cur_hrefs)))
         elif tag == "tr" and self._in_tr:
             self._in_tr = False
             if self._cur_row:
@@ -239,26 +250,93 @@ def sync_card_icons():
             print(f"Warning: could not sync icon for {card['slug']} ({exc})")
 
 
-def sync_qgis_downloads(existing_metrics):
-    downloads = dict(existing_metrics.get("qgis_downloads", {}))
-    name_to_slug = {c["qgis_name"].lower(): c["slug"] for c in CARDS if c.get("qgis_name")}
-    try:
-        html = _fetch_text(QGIS_AUTHOR_URL)
+def _parse_qgis_author_pages(pkg_to_slug, name_to_slug):
+    """Scrape all pages of the QGIS author plugins table."""
+    found = {}
+    seen_rows = set()
+    for page in range(1, 11):
+        url = QGIS_AUTHOR_URL if page == 1 else f"{QGIS_AUTHOR_URL}?page={page}"
+        try:
+            html = _fetch_text(url)
+        except urllib.error.HTTPError as exc:
+            if exc.code == 404 and page > 1:
+                break
+            raise
         parser = _QgisTableParser()
         parser.feed(html)
-        matched = 0
+        new_rows = 0
         for row in parser.rows:
-            for idx, cell in enumerate(row[:-1]):
-                slug = name_to_slug.get(cell.strip().lower())
+            row_key = tuple(text for text, _ in row)
+            if row_key in seen_rows:
+                continue
+            seen_rows.add(row_key)
+            new_rows += 1
+            for idx, (cell_text, hrefs) in enumerate(row[:-1]):
+                slug = None
+                for href in hrefs:
+                    m = re.search(r"/plugins/([^/]+)/", href)
+                    if m:
+                        slug = pkg_to_slug.get(m.group(1).lower())
+                        if slug:
+                            break
+                if not slug:
+                    slug = name_to_slug.get(cell_text.strip().lower())
                 if slug:
-                    count_txt = row[idx + 1].replace(",", "").strip()
-                    if count_txt.isdigit():
-                        downloads[slug] = int(count_txt)
-                        matched += 1
+                    next_text = row[idx + 1][0]
+                    if re.fullmatch(r"[\d,\s]+", next_text):
+                        digits = re.sub(r"[^\d]", "", next_text)
+                        if digits:
+                            found[slug] = int(digits)
                     break
-        print(f"Synced QGIS downloads for {matched} plugin(s).")
+        if new_rows == 0:
+            break
+    return found
+
+
+def _parse_qgis_xml_fallback(pkg_to_slug, name_to_slug):
+    """Fallback to plugins.xml if the author HTML page is incomplete or unavailable."""
+    found = {}
+    xml_text = _fetch_text(QGIS_XML_URL, timeout=30)
+    root = ET.fromstring(xml_text)
+    for plugin in root.findall("pyqgis_plugin"):
+        author = (plugin.findtext("author_name") or "").strip().lower()
+        if author != "mustafa mohammedain":
+            continue
+        name = (plugin.attrib.get("name") or "").strip().lower()
+        file_name = (plugin.findtext("file_name") or "").strip().lower()
+        pkg_guess = file_name.split(".", 1)[0] if file_name else ""
+        slug = pkg_to_slug.get(pkg_guess) or name_to_slug.get(name)
+        dl_text = (plugin.findtext("downloads") or "").strip()
+        digits = re.sub(r"[^\d]", "", dl_text)
+        if slug and digits:
+            found[slug] = int(digits)
+    return found
+
+
+def sync_qgis_downloads(existing_metrics):
+    downloads = dict(existing_metrics.get("qgis_downloads", {}))
+    pkg_to_slug = {c["qgis_pkg"].lower(): c["slug"] for c in CARDS if c.get("qgis_pkg")}
+    name_to_slug = {c["qgis_name"].lower(): c["slug"] for c in CARDS if c.get("qgis_name")}
+
+    scraped = {}
+    try:
+        scraped.update(_parse_qgis_author_pages(pkg_to_slug, name_to_slug))
     except (urllib.error.URLError, OSError) as exc:
-        print(f"Warning: could not sync QGIS downloads ({exc})")
+        print(f"Warning: author page sync failed ({exc})")
+
+    if len(scraped) < len(CARDS):
+        try:
+            xml_counts = _parse_qgis_xml_fallback(pkg_to_slug, name_to_slug)
+            for slug, count in xml_counts.items():
+                scraped.setdefault(slug, count)
+        except (urllib.error.URLError, ET.ParseError, OSError) as exc:
+            print(f"Warning: plugins.xml fallback failed ({exc})")
+
+    if not scraped:
+        raise RuntimeError("Failed to fetch QGIS download stats for any plugin.")
+
+    downloads.update(scraped)
+    print(f"Synced QGIS downloads for {len(scraped)} plugin(s).")
 
     total = sum(downloads.values())
     metrics = {
@@ -270,15 +348,31 @@ def sync_qgis_downloads(existing_metrics):
     return metrics
 
 
-def bump_readme_cache_buster():
+def update_readme_asset_paths(rev):
+    """Point README.md dynamic SVGs to assets/live/<rev>/ and strip ?v=N query strings."""
     with open(README_PATH, encoding="utf-8") as f:
         text = f.read()
-    versions = [int(v) for v in re.findall(r"\?v=(\d+)", text)]
-    next_v = (max(versions) + 1) if versions else 1
-    updated = re.sub(r"\?v=\d+", f"?v={next_v}", text)
-    with open(README_PATH, "w", encoding="utf-8", newline="\n") as f:
-        f.write(updated)
-    print(f"Bumped README cache-buster to ?v={next_v}.")
+
+    updated = re.sub(
+        r"\./assets/(?:live/[0-9a-f]+/)?(cta-qgis-(?:light|dark)\.svg)(?:\?v=\d+)?",
+        rf"./assets/live/{rev}/\1",
+        text,
+    )
+    updated = re.sub(
+        r"\./assets/(?:live/[0-9a-f]+/)?(cards/[a-z0-9-]+-(?:light|dark)\.svg)(?:\?v=\d+)?",
+        rf"./assets/live/{rev}/\1",
+        updated,
+    )
+    updated = re.sub(
+        r"\./assets/(stack-(?:light|dark)\.svg)(?:\?v=\d+)?",
+        r"./assets/\1",
+        updated,
+    )
+
+    if updated != text:
+        with open(README_PATH, "w", encoding="utf-8", newline="\n") as f:
+            f.write(updated)
+        print(f"Updated README.md live asset revision to {rev}.")
 
 
 # ---------------------------------------------------------------------------
@@ -465,6 +559,7 @@ CARDS = [
         "slug": "raster-optimizer",
         "repo": "Raster_Optimizer",
         "icon_path": "rasteropt/web/icon.svg",
+        "qgis_pkg": "raster_optimizer",
         "qgis_name": "Raster Optimizer",
         "icon_box": (20, 16, 40),
         "title": "Raster Optimizer",
@@ -481,6 +576,7 @@ CARDS = [
         "slug": "aerial-survey-flight-planner",
         "repo": "Aerial-Survey-Flight-Planner",
         "icon_path": "qgis_plugin/aerial_survey_flight_planner/icon.svg",
+        "qgis_pkg": "aerial_survey_flight_planner",
         "qgis_name": "Aerial Survey Flight Planner",
         "icon_box": (20, 16, 40),
         "title": "Aerial Survey Flight Planner",
@@ -497,6 +593,7 @@ CARDS = [
         "slug": "sort",
         "repo": "SORT",
         "icon_path": "assets/icon.svg",
+        "qgis_pkg": "sort_toolkit",
         "qgis_name": "SORT",
         "icon_box": (20, 16, 40),
         "title": "SORT",
@@ -513,6 +610,7 @@ CARDS = [
         "slug": "centerline",
         "repo": "Centerline",
         "icon_path": "qgis_plugin/centerline_extractor/icon.svg",
+        "qgis_pkg": "centerline_extractor",
         "qgis_name": "Centerline",
         "icon_box": (20, 16, 40),
         "title": "Centerline",
@@ -529,6 +627,7 @@ CARDS = [
         "slug": "divide-polygon",
         "repo": "Divide-Polygon",
         "icon_path": "qgis_plugin/divide_polygon/icon.svg",
+        "qgis_pkg": "divide_polygon",
         "qgis_name": "Divide Polygon",
         "icon_box": (20, 16, 40),
         "title": "Divide Polygon",
@@ -545,6 +644,7 @@ CARDS = [
         "slug": "dms-dd-converter",
         "repo": "DMS-DD-Converter",
         "icon_path": "qgis_plugin/dms_dd_converter/icon.svg",
+        "qgis_pkg": "dms_dd_converter",
         "qgis_name": "DMS-DD Converter",
         "icon_box": (20, 16, 40),
         "title": "DMS-DD Converter",
@@ -561,6 +661,7 @@ CARDS = [
         "slug": "raster-shifter",
         "repo": "Raster-Shifter",
         "icon_path": "qgis_plugin/raster_shifter/icon.svg",
+        "qgis_pkg": "raster_shifter",
         "qgis_name": "Raster Shifter",
         "icon_box": (20, 16, 40),
         "title": "Raster Shifter",
@@ -577,6 +678,7 @@ CARDS = [
         "slug": "basemap",
         "repo": "BASEMAP",
         "icon_path": "basemap/icons/basemap.svg",
+        "qgis_pkg": "basemap",
         "qgis_name": "BASEMAP",
         "icon_box": (22, 18, 36),
         "title": "BASEMAP",
@@ -608,7 +710,7 @@ def render_linkedin_cta():
 def render_qgis_cta(theme_name, total_downloads=0):
     t = THEMES[theme_name]
     label = f"QGIS Plugins · {total_downloads:,}" if total_downloads > 0 else "QGIS Plugins"
-    w = 166 if total_downloads > 0 else 114
+    w = max(166, 42 + int(len(label) * 6.2)) if total_downloads > 0 else 114
     h = 30
     return "\n".join([
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(label)}">',
@@ -728,14 +830,13 @@ def render_card_svg(card, theme_name, downloads=None):
 def main():
     parser = argparse.ArgumentParser(description="Generate GitHub profile SVG assets.")
     parser.add_argument("--sync", action="store_true", help="Sync card icons and QGIS downloads before generating.")
-    parser.add_argument("--bump-readme", action="store_true", help="Bump ?v=N cache-busters in README.md and exit.")
+    parser.add_argument("--bump-readme", action="store_true", help="Deprecated no-op; README paths are synced automatically.")
     args = parser.parse_args()
 
     if args.bump_readme:
-        bump_readme_cache_buster()
+        print("--bump-readme is deprecated; README paths are updated automatically via content hash.")
         return
 
-    os.makedirs(CARDS_DIR, exist_ok=True)
     metrics = load_metrics()
     if args.sync:
         sync_card_icons()
@@ -747,6 +848,7 @@ def main():
 
     def _write(path, content):
         ET.fromstring(content)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8", newline="\n") as f:
             f.write(content)
         written.append(path)
@@ -757,16 +859,48 @@ def main():
         '<svg xmlns="http://www.w3.org/2000/svg" width="12" height="1" viewBox="0 0 12 1"/>\n',
     )
 
+    live_svgs = {}
     for theme in ("light", "dark"):
-        _write(os.path.join(ASSETS_DIR, f"cta-qgis-{theme}.svg"), render_qgis_cta(theme, total_downloads))
         _write(os.path.join(ASSETS_DIR, f"stack-{theme}.svg"), render_stack_svg(theme))
+        cta_rel = f"cta-qgis-{theme}.svg"
+        cta_svg = render_qgis_cta(theme, total_downloads)
+        ET.fromstring(cta_svg)
+        live_svgs[cta_rel] = cta_svg
         for card in CARDS:
-            _write(
-                os.path.join(CARDS_DIR, f"{card['slug']}-{theme}.svg"),
-                render_card_svg(card, theme, per_plugin.get(card["slug"])),
-            )
+            card_rel = f"cards/{card['slug']}-{theme}.svg"
+            card_svg = render_card_svg(card, theme, per_plugin.get(card["slug"]))
+            ET.fromstring(card_svg)
+            live_svgs[card_rel] = card_svg
 
-    print(f"Generated and validated {len(written)} SVG asset(s).")
+    digest = hashlib.sha256()
+    for rel in sorted(live_svgs):
+        digest.update(rel.encode("utf-8"))
+        digest.update(b"\0")
+        digest.update(live_svgs[rel].encode("utf-8"))
+        digest.update(b"\0")
+    rev = digest.hexdigest()[:8]
+
+    # Clean up legacy unversioned paths and stale live revisions
+    for legacy in (
+        os.path.join(ASSETS_DIR, "cta-qgis-light.svg"),
+        os.path.join(ASSETS_DIR, "cta-qgis-dark.svg"),
+    ):
+        if os.path.isfile(legacy):
+            os.remove(legacy)
+    if os.path.isdir(CARDS_DIR):
+        shutil.rmtree(CARDS_DIR)
+    if os.path.isdir(LIVE_DIR):
+        for entry in os.listdir(LIVE_DIR):
+            entry_path = os.path.join(LIVE_DIR, entry)
+            if entry != rev and os.path.isdir(entry_path):
+                shutil.rmtree(entry_path)
+
+    rev_dir = os.path.join(LIVE_DIR, rev)
+    for rel, content in live_svgs.items():
+        _write(os.path.join(rev_dir, rel), content)
+
+    update_readme_asset_paths(rev)
+    print(f"Generated and validated {len(written)} SVG asset(s) (live rev: {rev}).")
 
 
 if __name__ == "__main__":

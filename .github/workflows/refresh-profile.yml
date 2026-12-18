@@ -2,11 +2,15 @@ name: Refresh Profile Assets
 
 on:
   schedule:
-    - cron: "0 6 * * *"
+    - cron: "0 */3 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: refresh-profile
+  cancel-in-progress: false
 
 jobs:
   refresh:
@@ -25,13 +29,13 @@ jobs:
 
       - name: Commit and push only if assets changed
         run: |
-          if [ -z "$(git status --porcelain assets/)" ]; then
+          if [ -z "$(git status --porcelain assets/ README.md)" ]; then
             echo "No asset changes detected; skipping commit."
             exit 0
           fi
-          python scripts/generate_assets.py --bump-readme
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/ README.md
+          git add -A assets/ README.md
           git commit -m "chore: refresh plugin icons and QGIS download stats"
+          git pull --rebase origin main
           git push
