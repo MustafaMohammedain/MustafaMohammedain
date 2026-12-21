@@ -709,18 +709,36 @@ def render_linkedin_cta():
 
 def render_qgis_cta(theme_name, total_downloads=0):
     t = THEMES[theme_name]
-    label = f"QGIS Plugins · {total_downloads:,}" if total_downloads > 0 else "QGIS Plugins"
-    w = max(166, 42 + int(len(label) * 6.2)) if total_downloads > 0 else 114
     h = 30
+    if total_downloads > 0:
+        dl_text = f"{total_downloads:,}"
+        aria_label = f"QGIS Plugins · {dl_text} downloads"
+        dl_w = sum(3.5 if ch == "," else 7.0 for ch in dl_text)
+        div_x = 113.5
+        icon_x = 121
+        count_x = 135
+        w = int(round(count_x + dl_w + 12))
+        extra = [
+            f'  <line x1="{div_x}" y1="6.5" x2="{div_x}" y2="23.5" stroke="{t["btn_border"]}" stroke-width="1"/>',
+            f'  <g transform="translate({icon_x}, 9.5)" fill="none" stroke="{t["muted"]}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">',
+            '    <path d="M5 1v6.5M2.5 5.2 5 7.8 7.5 5.2M1.5 10h7"/>',
+            "  </g>",
+            f'  <text x="{count_x}" y="19.2" fill="{t["btn_text"]}" font-family="{FONT}" font-size="12" font-weight="500">{escape(dl_text)}</text>',
+        ]
+    else:
+        aria_label = "QGIS Plugins"
+        w = 114
+        extra = []
     return "\n".join([
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(label)}">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(aria_label)}">',
         f'  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="6" fill="{t["btn_bg"]}" stroke="{t["btn_border"]}" stroke-width="1"/>',
         '  <g transform="translate(10, 6.5) scale(0.52)">',
         '    <path d="M15.6 4.2a11.4 11.4 0 1 0 7.2 20.2l-3.3-3.3a6.7 6.7 0 1 1 2.1-2.1l3.3 3.3A11.4 11.4 0 0 0 15.6 4.2Z" fill="#589632"/>',
         '    <polygon points="15.2,15.2 28.2,28.2 23.2,28.2 15.2,20.2" fill="#93B023"/>',
         '    <polygon points="14.2,14.2 21.8,21.8 18.4,25.2 14.2,17.8" fill="#EE7913"/>',
         "  </g>",
-        f'  <text x="32" y="19.2" fill="{t["btn_text"]}" font-family="{FONT}" font-size="12" font-weight="500">{escape(label)}</text>',
+        f'  <text x="32" y="19.2" fill="{t["btn_text"]}" font-family="{FONT}" font-size="12" font-weight="500">QGIS Plugins</text>',
+        *extra,
         "</svg>\n",
     ])
 
