@@ -8,9 +8,11 @@ Produces:
   (830px wide) embedding crisp official SVGs & transparent PNGs from ``assets/logos/``.
 - ``assets/cta-linkedin.svg`` & ``assets/cta-qgis-{light,dark}.svg``:
   dominant LinkedIn primary button + compact understated QGIS Plugins button.
-- ``assets/cards/<slug>-{light,dark}.svg``: crisp 400x154 transparent-fill cards
-  featuring each project's real ``icon.svg`` (8 projects).
+- ``assets/cards/<slug>-{light,dark}.svg``: crisp 276x158 transparent-fill cards
+  designed for a 3-column layout featuring each project's real ``icon.svg`` (8 projects).
 - ``assets/spacer.svg``: transparent spacer for clean card gutters.
+- Automatically updates the ``<!-- TOOLS_GRID:START -->`` .. ``<!-- TOOLS_GRID:END -->``
+  block and live asset revision paths in ``README.md``.
 """
 
 import argparse
@@ -37,6 +39,7 @@ README_PATH = os.path.join(ROOT, "README.md")
 QGIS_AUTHOR_URL = "https://plugins.qgis.org/plugins/author/Mustafa%20Mohammedain/"
 QGIS_XML_URL = "https://plugins.qgis.org/plugins/plugins.xml?qgis=3.40"
 GITHUB_OWNER = "MustafaMohammedain"
+CARDS_PER_ROW = 3
 
 FONT = "'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, Helvetica, Arial, sans-serif"
 
@@ -348,15 +351,50 @@ def sync_qgis_downloads(existing_metrics):
     return metrics
 
 
+def render_tools_grid_html(rev, cols=CARDS_PER_ROW):
+    """Render the Tools & Plugins card grid HTML in rows of `cols` cards."""
+    rows = []
+    for i in range(0, len(CARDS), cols):
+        chunk = CARDS[i : i + cols]
+        cells = []
+        for card in chunk:
+            repo_url = f"https://github.com/{GITHUB_OWNER}/{card['repo']}"
+            dark_src = f"./assets/live/{rev}/cards/{card['slug']}-dark.svg"
+            light_src = f"./assets/live/{rev}/cards/{card['slug']}-light.svg"
+            cells.append(
+                f'<a href="{repo_url}">'
+                f'<picture>'
+                f'<source media="(prefers-color-scheme: dark)" srcset="{dark_src}" />'
+                f'<source media="(prefers-color-scheme: light)" srcset="{light_src}" />'
+                f'<img alt="{escape(card["repo"])}" src="{light_src}" width="32%" />'
+                f'</picture>'
+                f'</a>'
+            )
+        spacer = '<img src="./assets/spacer.svg" width="10" height="1" alt="" />'
+        rows.append(f'<p align="left">{spacer.join(cells)}</p>')
+    return "\n\n".join(rows)
+
+
 def update_readme_asset_paths(rev):
-    """Point README.md dynamic SVGs to assets/live/<rev>/ and strip ?v=N query strings."""
+    """Point README.md dynamic SVGs to assets/live/<rev>/ and sync the card grid."""
     with open(README_PATH, encoding="utf-8") as f:
         text = f.read()
+
+    updated = text
+    grid_pattern = r"<!-- TOOLS_GRID:START -->.*?<!-- TOOLS_GRID:END -->"
+    if re.search(grid_pattern, updated, flags=re.S):
+        grid_html = render_tools_grid_html(rev)
+        updated = re.sub(
+            grid_pattern,
+            f"<!-- TOOLS_GRID:START -->\n{grid_html}\n<!-- TOOLS_GRID:END -->",
+            updated,
+            flags=re.S,
+        )
 
     updated = re.sub(
         r"\./assets/(?:live/[0-9a-f]+/)?(cta-qgis-(?:light|dark)\.svg)(?:\?v=\d+)?",
         rf"./assets/live/{rev}/\1",
-        text,
+        updated,
     )
     updated = re.sub(
         r"\./assets/(?:live/[0-9a-f]+/)?(cards/[a-z0-9-]+-(?:light|dark)\.svg)(?:\?v=\d+)?",
@@ -381,7 +419,7 @@ def update_readme_asset_paths(rev):
 
 def _card_icon_divide_polygon(_t):
     return (
-        '<g transform="translate(20, 16) scale(0.625)">'
+        '<g transform="translate(16, 14) scale(0.5)">'
         '<g fill="none" stroke="#b6c0cb" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">'
         '<path d="M9 24.5 L14.5 11.5 Q15.5 9.5 18 9.2 L25 8.5"/>'
         '<path d="M39.5 7.2 L47.5 6.5 Q49.8 6.4 50.8 8.6 L56 22.5"/>'
@@ -396,7 +434,7 @@ def _card_icon_divide_polygon(_t):
 
 def _card_icon_raster_shifter(_t):
     return (
-        '<g transform="translate(20, 16) scale(0.625)">'
+        '<g transform="translate(16, 14) scale(0.5)">'
         '<g fill="none" stroke="#b6c0cb" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round">'
         '<path d="M5.5 34 V26.5 Q5.5 23.5 8.5 23.5 H16"/>'
         '<path d="M5.5 49 V55.5 Q5.5 58.5 8.5 58.5 H16"/>'
@@ -416,7 +454,7 @@ def _card_icon_raster_shifter(_t):
 
 def _card_icon_dms_converter(_t):
     return (
-        '<g transform="translate(20, 16) scale(0.625)">'
+        '<g transform="translate(16, 14) scale(0.5)">'
         '<rect x="3" y="4" width="38" height="24" rx="6.5" fill="#b6c0cb"/>'
         '<circle cx="12.5" cy="16.5" r="4.3" fill="none" stroke="#ffffff" stroke-width="3"/>'
         '<path d="M23.5 11 L21.8 18.2" fill="none" stroke="#ffffff" stroke-width="2.9" stroke-linecap="round"/>'
@@ -434,7 +472,7 @@ def _card_icon_dms_converter(_t):
 
 def _card_icon_raster_optimizer(_t):
     return (
-        '<g transform="translate(20, 16) scale(0.625)">'
+        '<g transform="translate(16, 14) scale(0.5)">'
         '<path d="M8 21 V11 Q8 8 11 8 H21" fill="none" stroke="#b6c0cb" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>'
         '<path d="M56 8 L47.5 16.5 M47.5 9.5 V16.5 H54.5 M8 56 L16.5 47.5 M16.5 54.5 V47.5 H9.5" fill="none" stroke="#fa1228" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>'
         '<g fill="none" stroke="#b6c0cb" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round">'
@@ -457,7 +495,7 @@ def _card_icon_raster_optimizer(_t):
 
 def _card_icon_flight_planner(_t):
     return (
-        '<g transform="translate(20, 16) scale(0.625)">'
+        '<g transform="translate(16, 14) scale(0.5)">'
         '<path d="M29.5 9.5 H14.5 Q10 9.5 9.3 14 L6.5 49.5 Q6.1 54 10.6 54.5 L46.5 55.5 Q50.8 55.6 51.8 52" fill="none" stroke="#b6c0cb" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
         '<path d="M16 44.5 H26 A6.5 6.5 0 0 0 26 31.5 H20.5 A6.5 6.5 0 0 1 20.5 18.5 H28.5" fill="none" stroke="#fa1228" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>'
         '<circle cx="16" cy="44.5" r="3.8" fill="#fa1228"/>'
@@ -471,7 +509,7 @@ def _card_icon_flight_planner(_t):
 
 def _card_icon_sort(_t):
     return (
-        '<g transform="translate(20, 16) scale(0.625)">'
+        '<g transform="translate(16, 14) scale(0.5)">'
         '<g fill="none" stroke="#fa1228" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round">'
         '<path d="M16 47 L21 16 L48 25 V52"/>'
         '<path d="M42 46.5 L48 53 L54 46.5"/>'
@@ -488,7 +526,7 @@ def _card_icon_sort(_t):
 
 def _card_icon_basemap(_t):
     return (
-        '<svg x="22" y="18" width="36" height="36" viewBox="0 0 100 100">'
+        '<svg x="17" y="15" width="30" height="30" viewBox="0 0 100 100">'
         "<defs>"
         '<clipPath id="bm_sq"><rect x="0" y="0" width="100" height="100" rx="20" ry="20"/></clipPath>'
         '<clipPath id="bm_q_tl"><path d="M 0 0 L 64 0 C 56 32, 51.5 48, 50.5 51 C 34 53, 17 55, 0 58 Z"/></clipPath>'
@@ -541,7 +579,7 @@ def _card_icon_basemap(_t):
 
 def _card_icon_centerline(_t):
     return (
-        '<g transform="translate(20, 16) scale(0.625)" fill="none" stroke-linecap="round" stroke-linejoin="round">'
+        '<g transform="translate(16, 14) scale(0.5)" fill="none" stroke-linecap="round" stroke-linejoin="round">'
         '<path d="M25 25 L39 39" stroke="#b6c0cb" stroke-width="2.4" stroke-opacity="0.65"/>'
         '<g stroke="#b6c0cb" stroke-width="3.8">'
         '<path d="M9 41 L41 9 M23 55 L55 23"/>'
@@ -561,15 +599,15 @@ CARDS = [
         "icon_path": "rasteropt/web/icon.svg",
         "qgis_pkg": "raster_optimizer",
         "qgis_name": "Raster Optimizer",
-        "icon_box": (20, 16, 40),
+        "icon_box": (16, 14, 32),
         "title": "Raster Optimizer",
         "lines": [
-            "Create Cloud Optimized GeoTIFFs (COGs) & compress",
-            "rasters with up to 90% storage savings.",
+            "Create Cloud Optimized GeoTIFFs (COGs)",
+            "& compress rasters up to 90% smaller.",
         ],
         "lang": "Python",
         "lang_color": "#3572A5",
-        "meta": ["Desktop", "QGIS", "RustGIS", "MIT"],
+        "meta": ["Desktop", "QGIS", "RustGIS", "GPL-3.0"],
         "icon": _card_icon_raster_optimizer,
     },
     {
@@ -578,15 +616,15 @@ CARDS = [
         "icon_path": "qgis_plugin/aerial_survey_flight_planner/icon.svg",
         "qgis_pkg": "aerial_survey_flight_planner",
         "qgis_name": "Aerial Survey Flight Planner",
-        "icon_box": (20, 16, 40),
+        "icon_box": (16, 14, 32),
         "title": "Aerial Survey Flight Planner",
         "lines": [
-            "Split UAV survey AOIs into compact flight blocks",
-            "with GCPs, QC, D-RTK bases & DJI WPML / KML.",
+            "Split UAV AOIs into compact flight blocks",
+            "with GCP/QC, D-RTK & DJI WPML .kmz.",
         ],
         "lang": "Python",
         "lang_color": "#3572A5",
-        "meta": ["Desktop", "QGIS", "RustGIS", "MIT"],
+        "meta": ["Desktop", "QGIS", "RustGIS", "GPL-3.0"],
         "icon": _card_icon_flight_planner,
     },
     {
@@ -595,11 +633,11 @@ CARDS = [
         "icon_path": "assets/icon.svg",
         "qgis_pkg": "sort_toolkit",
         "qgis_name": "SORT",
-        "icon_box": (20, 16, 40),
+        "icon_box": (16, 14, 32),
         "title": "SORT",
         "lines": [
-            "Sort, number & sequence vector features by 21",
-            "spatial, attribute, curve & raster criteria.",
+            "Sort, number & sequence vector features",
+            "by 21 spatial, attribute & curve criteria.",
         ],
         "lang": "Python",
         "lang_color": "#3572A5",
@@ -612,11 +650,11 @@ CARDS = [
         "icon_path": "qgis_plugin/centerline_extractor/icon.svg",
         "qgis_pkg": "centerline_extractor",
         "qgis_name": "Centerline",
-        "icon_box": (20, 16, 40),
+        "icon_box": (16, 14, 32),
         "title": "Centerline",
         "lines": [
-            "Extract connected centerline networks from",
-            "polygons with generalization & junction repair.",
+            "Extract connected centerline networks",
+            "from polygons with junction repair.",
         ],
         "lang": "Python",
         "lang_color": "#3572A5",
@@ -629,11 +667,11 @@ CARDS = [
         "icon_path": "qgis_plugin/divide_polygon/icon.svg",
         "qgis_pkg": "divide_polygon",
         "qgis_name": "Divide Polygon",
-        "icon_box": (20, 16, 40),
+        "icon_box": (16, 14, 32),
         "title": "Divide Polygon",
         "lines": [
-            "Equal-area 2D compact blocks & 1D parallel strips",
-            "for QGIS 3 & 4 — auto-angle, zones & any CRS.",
+            "Equal-area 2D blocks & 1D parallel strips",
+            "for QGIS 3 & 4 — auto-angle & any CRS.",
         ],
         "lang": "Python",
         "lang_color": "#3572A5",
@@ -646,11 +684,11 @@ CARDS = [
         "icon_path": "qgis_plugin/dms_dd_converter/icon.svg",
         "qgis_pkg": "dms_dd_converter",
         "qgis_name": "DMS-DD Converter",
-        "icon_box": (20, 16, 40),
+        "icon_box": (16, 14, 32),
         "title": "DMS-DD Converter",
         "lines": [
-            "Exact DMS, DDM & Decimal Degrees conversion in a",
-            "QGIS dock panel, Processing tools & desktop app.",
+            "Exact DMS, DDM & DD conversion in a",
+            "QGIS dock panel, Processing & desktop.",
         ],
         "lang": "Python",
         "lang_color": "#3572A5",
@@ -663,11 +701,11 @@ CARDS = [
         "icon_path": "qgis_plugin/raster_shifter/icon.svg",
         "qgis_pkg": "raster_shifter",
         "qgis_name": "Raster Shifter",
-        "icon_box": (20, 16, 40),
+        "icon_box": (16, 14, 32),
         "title": "Raster Shifter",
         "lines": [
-            "Shift rasters horizontally (X/Y, lossless COG/TIF)",
-            "and apply constant vertical (Z) offsets to DEMs.",
+            "Shift rasters horizontally (X/Y, lossless)",
+            "& apply vertical (Z) offsets to DEMs.",
         ],
         "lang": "Python",
         "lang_color": "#3572A5",
@@ -680,11 +718,11 @@ CARDS = [
         "icon_path": "basemap/icons/basemap.svg",
         "qgis_pkg": "basemap",
         "qgis_name": "BASEMAP",
-        "icon_box": (22, 18, 36),
+        "icon_box": (17, 15, 30),
         "title": "BASEMAP",
         "lines": [
-            "One-click visual basemap gallery for QGIS —",
-            "Esri, Sentinel-2, OSM, vector tiles & Hillshade.",
+            "One-click visual gallery of 37 basemaps",
+            "for QGIS — Esri, Sentinel-2, OSM & DEM.",
         ],
         "lang": "Python",
         "lang_color": "#3572A5",
@@ -790,7 +828,7 @@ def render_stack_svg(theme_name):
 
 def render_card_svg(card, theme_name, downloads=None):
     t = THEMES[theme_name]
-    w, h = 400, 154
+    w, h = 276, 158
 
     synced_icon = os.path.join(CARD_ICONS_DIR, f"{card['slug']}.svg")
     if os.path.isfile(synced_icon):
@@ -804,42 +842,45 @@ def render_card_svg(card, theme_name, downloads=None):
         icon_markup = card["icon"](t)
 
     lines_svg = [
-        f'  <text x="22" y="{78 + idx * 19}" fill="{t["desc"]}" font-family="{FONT}" font-size="13" font-weight="400">{escape(line)}</text>'
+        f'  <text x="16" y="{66 + idx * 18}" fill="{t["desc"]}" font-family="{FONT}" font-size="12" font-weight="400">{escape(line)}</text>'
         for idx, line in enumerate(card["lines"])
     ]
 
-    footer = [
-        f'  <circle cx="27" cy="129" r="5.2" fill="{card["lang_color"]}"/>',
-        f'  <text x="39" y="133" fill="{t["muted"]}" font-family="{FONT}" font-size="12" font-weight="500">{escape(card["lang"])}</text>',
-    ]
-    mx = 94
+    pills = []
+    mx = 16
     for tag in card["meta"]:
-        pw = max(44, int(len(tag) * 6.4) + 16)
-        footer.append(
-            f'  <rect x="{mx}" y="118.5" width="{pw}" height="20" rx="10" fill="{t["tile_bg"]}" stroke="{t["tile_border"]}" stroke-width="1"/>'
+        pw = max(38, int(len(tag) * 6.0) + 14)
+        pills.append(
+            f'  <rect x="{mx}" y="100" width="{pw}" height="19" rx="9.5" fill="{t["tile_bg"]}" stroke="{t["tile_border"]}" stroke-width="1"/>'
         )
-        footer.append(
-            f'  <text x="{mx + pw / 2:.1f}" y="132.5" text-anchor="middle" fill="{t["muted"]}" font-family="{FONT}" font-size="11" font-weight="500">{escape(tag)}</text>'
+        pills.append(
+            f'  <text x="{mx + pw / 2:.1f}" y="113" text-anchor="middle" fill="{t["muted"]}" font-family="{FONT}" font-size="10.5" font-weight="500">{escape(tag)}</text>'
         )
-        mx += pw + 6
+        mx += pw + 5
+
+    footer = [
+        f'  <circle cx="21" cy="138" r="4.5" fill="{card["lang_color"]}"/>',
+        f'  <text x="31" y="142" fill="{t["muted"]}" font-family="{FONT}" font-size="11.5" font-weight="500">{escape(card["lang"])}</text>',
+    ]
 
     if isinstance(downloads, int) and downloads > 0:
         dl_text = f"{downloads:,}" if downloads < 10000 else f"{downloads / 1000:.1f}k"
-        icon_x = 382 - int(len(dl_text) * 6.5) - 14
+        icon_x = 260 - int(len(dl_text) * 6.5) - 14
         footer.append(
-            f'  <g transform="translate({icon_x}, 123)" fill="none" stroke="{t["muted"]}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">'
+            f'  <g transform="translate({icon_x}, 132.5)" fill="none" stroke="{t["muted"]}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">'
             f'<path d="M5 1v6.5M2.5 5.2 5 7.8 7.5 5.2M1.5 10h7"/></g>'
         )
         footer.append(
-            f'  <text x="382" y="132.5" text-anchor="end" fill="{t["muted"]}" font-family="{FONT}" font-size="11.5" font-weight="500">{escape(dl_text)}</text>'
+            f'  <text x="260" y="142" text-anchor="end" fill="{t["muted"]}" font-family="{FONT}" font-size="11.5" font-weight="500">{escape(dl_text)}</text>'
         )
 
     return "\n".join([
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none" role="img" aria-label="{escape(card["title"])}">',
         f'  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="12" stroke="{t["border"]}" stroke-width="1" fill="none"/>',
         f'  {icon_markup}',
-        f'  <text x="70" y="42" fill="{t["title"]}" font-family="{FONT}" font-size="17" font-weight="600">{escape(card["title"])}</text>',
+        f'  <text x="56" y="35" fill="{t["title"]}" font-family="{FONT}" font-size="14" font-weight="600">{escape(card["title"])}</text>',
         *lines_svg,
+        *pills,
         *footer,
         "</svg>\n",
     ])
