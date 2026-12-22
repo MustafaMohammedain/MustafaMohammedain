@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="146" viewBox="0 0 288 146" fill="none" role="img" aria-label="Raster Shifter">
+  <rect x="0.5" y="0.5" width="287" height="145" rx="12" stroke="#30363d" stroke-width="1" fill="none"/>
+  <svg x="14.0" y="21.0" width="58" height="58" viewBox="0 0 64 64" preserveAspectRatio="xMidYMid meet">
+  <g fill="none" stroke="#b6c0cb" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5.5 34 V26.5 Q5.5 23.5 8.5 23.5 H16"/>
+    <path d="M5.5 49 V55.5 Q5.5 58.5 8.5 58.5 H16"/>
+    <path d="M31 58.5 H37.5 Q40.5 58.5 40.5 55.5 V49"/>
+  </g>
+  <g fill="#fa1228">
+    <rect x="24" y="4" width="16.5" height="16.5" rx="3.8"/>
+    <rect x="43.5" y="4" width="16.5" height="16.5" rx="3.8"/>
+    <rect x="24" y="23.5" width="16.5" height="16.5" rx="3.8"/>
+    <rect x="43.5" y="23.5" width="16.5" height="16.5" rx="3.8"/>
+  </g>
+  <path d="M10.5 53.5 L20.8 43.2" fill="none" stroke="#fa1228" stroke-width="4.8" stroke-linecap="round"/>
+  <path d="M12.5 42.6 L21.6 42.4 L21.4 51.5" fill="none" stroke="#fa1228" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+  <text x="84" y="38" fill="#e6edf3" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, Helvetica, Arial, sans-serif" font-size="15" font-weight="600">Raster Shifter</text>
+  <text x="84" y="58" fill="#94a3b8" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, Helvetica, Arial, sans-serif" font-size="12" font-weight="400">Shift rasters in X/Y (lossless)</text>
+  <text x="84" y="75" fill="#94a3b8" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, Helvetica, Arial, sans-serif" font-size="12" font-weight="400">&amp; apply Z offsets to DEMs.</text>
+  <line x1="14" y1="100" x2="274" y2="100" stroke="#30363d" stroke-opacity="0.55" stroke-width="1"/>
+  <rect x="14" y="111" width="58" height="20" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="43.0" y="124.5" text-anchor="middle" fill="#8b949e" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, Helvetica, Arial, sans-serif" font-size="11" font-weight="500">Desktop</text>
+  <rect x="78" y="111" width="40" height="20" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1"/>
+  <text x="98.0" y="124.5" text-anchor="middle" fill="#8b949e" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, Helvetica, Arial, sans-serif" font-size="11" font-weight="500">QGIS</text>
+  <g transform="translate(240, 116)" fill="none" stroke="#8b949e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 1v6.5M2.5 5.2 5 7.8 7.5 5.2M1.5 10h7"/></g>
+  <text x="274" y="125" text-anchor="end" fill="#8b949e" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500">142</text>
+</svg>
