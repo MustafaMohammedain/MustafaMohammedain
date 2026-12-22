@@ -1,13 +1,13 @@
 {
-  "total_qgis_downloads": 2977,
+  "total_qgis_downloads": 2987,
   "qgis_downloads": {
-    "raster-optimizer": 392,
-    "aerial-survey-flight-planner": 322,
+    "raster-optimizer": 395,
+    "aerial-survey-flight-planner": 323,
     "sort": 98,
-    "centerline": 277,
+    "centerline": 279,
     "divide-polygon": 433,
     "dms-dd-converter": 126,
     "raster-shifter": 142,
-    "basemap": 1187
+    "basemap": 1191
   }
 }
