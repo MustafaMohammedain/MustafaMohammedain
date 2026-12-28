@@ -6,9 +6,8 @@ Usage:
 Produces:
 - ``assets/stack-{light,dark}.svg``: full-width 2x8 unboxed official logo grid
   (830px wide, 38px icons) embedding crisp official SVGs & transparent PNGs from ``assets/logos/``.
-- ``assets/cta-linkedin.svg``, ``assets/cta-qgis-{light,dark}.svg``, and
-  ``assets/cert-{arcgis-pro,gisp}-{light,dark}.svg``:
-  dominant LinkedIn primary button, compact QGIS Plugins button, and certification badges.
+- ``assets/cta-linkedin.svg`` & ``assets/cta-qgis-{light,dark}.svg``:
+  dominant LinkedIn primary button + compact understated QGIS Plugins button.
 - ``assets/cards/<slug>-{light,dark}.svg``: crisp 288x146 transparent-fill cards
   with 58px left-aligned hero logos, platform pills, and QGIS download counts
   designed for a 3-column layout (9 projects).
@@ -33,7 +32,6 @@ import xml.etree.ElementTree as ET
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS_DIR = os.path.join(ROOT, "assets")
 LOGOS_DIR = os.path.join(ASSETS_DIR, "logos")
-BADGES_DIR = os.path.join(ASSETS_DIR, "badges")
 CARDS_DIR = os.path.join(ASSETS_DIR, "cards")
 LIVE_DIR = os.path.join(ASSETS_DIR, "live")
 CARD_ICONS_DIR = os.path.join(ASSETS_DIR, "card-icons")
@@ -186,17 +184,6 @@ def _embed_logo(filename, prefix, x, y, size):
     with open(path, encoding="utf-8") as f:
         raw = f.read()
     return _embed_svg_markup(raw, prefix, x, y, size)
-
-
-def _embed_badge_png(filename, x, y, width, height):
-    """Embed a transparent PNG badge from assets/badges/ cleanly at (x, y)."""
-    path = os.path.join(BADGES_DIR, filename)
-    with open(path, "rb") as f:
-        b64 = base64.b64encode(f.read()).decode("ascii")
-    return (
-        f'  <image x="{x:.1f}" y="{y:.1f}" width="{width}" height="{height}" '
-        f'preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,{b64}"/>'
-    )
 
 
 def _fetch_text(url, timeout=20):
@@ -417,11 +404,6 @@ def update_readme_asset_paths(rev):
     )
     updated = re.sub(
         r"\./assets/(?:live/[0-9a-f]+/)?(stack-(?:light|dark)\.svg)(?:\?v=\d+)?",
-        rf"./assets/live/{rev}/\1",
-        updated,
-    )
-    updated = re.sub(
-        r"\./assets/(?:live/[0-9a-f]+/)?(cert-[a-z0-9-]+-(?:light|dark)\.svg)(?:\?v=\d+)?",
         rf"./assets/live/{rev}/\1",
         updated,
     )
@@ -826,35 +808,6 @@ def render_qgis_cta(theme_name, total_downloads=0):
     ])
 
 
-def render_cert_badge_svg(theme_name, kind):
-    t = THEMES[theme_name]
-    w, h = 256, 58
-    if kind == "arcgis-pro":
-        aria = "Esri Certified ArcGIS Pro Associate 2025"
-        img = _embed_badge_png("arcgis-pro-associate-2025.png", 9, 6, 46, 46)
-        tx = 63
-        title = "ArcGIS Pro Associate 2025"
-        subtitle = "Esri Technical Certification"
-    elif kind == "gisp":
-        aria = "GISP® — Certified GIS Professional (GISCI)"
-        fn = "gisp-dark.png" if theme_name == "dark" else "gisp-light.png"
-        img = _embed_badge_png(fn, 12, 5, 38, 48)
-        tx = 60
-        title = "GISP®"
-        subtitle = "Certified GIS Professional · GISCI"
-    else:
-        raise ValueError(f"Unknown cert badge kind: {kind}")
-
-    return "\n".join([
-        f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none" role="img" aria-label="{escape(aria)}">',
-        f'  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10" fill="{t["btn_bg"]}" stroke="{t["btn_border"]}" stroke-width="1"/>',
-        img,
-        f'  <text x="{tx}" y="26" fill="{t["title"]}" font-family="{FONT}" font-size="12.5" font-weight="600">{escape(title)}</text>',
-        f'  <text x="{tx}" y="43" fill="{t["muted"]}" font-family="{FONT}" font-size="11" font-weight="400">{escape(subtitle)}</text>',
-        "</svg>\n",
-    ])
-
-
 def render_stack_svg(theme_name):
     t = THEMES[theme_name]
     cols = max(len(items) for _, items in STACK_GROUPS)
@@ -1011,11 +964,6 @@ def main():
         cta_svg = render_qgis_cta(theme, total_downloads)
         ET.fromstring(cta_svg)
         live_svgs[cta_rel] = cta_svg
-        for kind in ("arcgis-pro", "gisp"):
-            cert_rel = f"cert-{kind}-{theme}.svg"
-            cert_svg = render_cert_badge_svg(theme, kind)
-            ET.fromstring(cert_svg)
-            live_svgs[cert_rel] = cert_svg
         for card in CARDS:
             card_rel = f"cards/{card['slug']}-{theme}.svg"
             card_svg = render_card_svg(card, theme, per_plugin.get(card["slug"]))
