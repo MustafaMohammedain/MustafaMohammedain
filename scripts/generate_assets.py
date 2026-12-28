@@ -6,11 +6,12 @@ Usage:
 Produces:
 - ``assets/stack-{light,dark}.svg``: full-width 2x8 unboxed official logo grid
   (830px wide, 38px icons) embedding crisp official SVGs & transparent PNGs from ``assets/logos/``.
-- ``assets/cta-linkedin.svg`` & ``assets/cta-qgis-{light,dark}.svg``:
-  dominant LinkedIn primary button + compact understated QGIS Plugins button.
+- ``assets/cta-linkedin.svg``, ``assets/cta-qgis-{light,dark}.svg``, and
+  ``assets/cert-{arcgis-pro,gisp}-{light,dark}.svg``:
+  dominant LinkedIn primary button, compact QGIS Plugins button, and certification badges.
 - ``assets/cards/<slug>-{light,dark}.svg``: crisp 288x146 transparent-fill cards
   with 58px left-aligned hero logos, platform pills, and QGIS download counts
-  designed for a 3-column layout (8 projects).
+  designed for a 3-column layout (9 projects).
 - ``assets/spacer.svg``: transparent spacer for clean card gutters.
 - Automatically updates the ``<!-- TOOLS_GRID:START -->`` .. ``<!-- TOOLS_GRID:END -->``
   block and live asset revision paths in ``README.md``.
@@ -32,6 +33,7 @@ import xml.etree.ElementTree as ET
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS_DIR = os.path.join(ROOT, "assets")
 LOGOS_DIR = os.path.join(ASSETS_DIR, "logos")
+BADGES_DIR = os.path.join(ASSETS_DIR, "badges")
 CARDS_DIR = os.path.join(ASSETS_DIR, "cards")
 LIVE_DIR = os.path.join(ASSETS_DIR, "live")
 CARD_ICONS_DIR = os.path.join(ASSETS_DIR, "card-icons")
@@ -184,6 +186,17 @@ def _embed_logo(filename, prefix, x, y, size):
     with open(path, encoding="utf-8") as f:
         raw = f.read()
     return _embed_svg_markup(raw, prefix, x, y, size)
+
+
+def _embed_badge_png(filename, x, y, width, height):
+    """Embed a transparent PNG badge from assets/badges/ cleanly at (x, y)."""
+    path = os.path.join(BADGES_DIR, filename)
+    with open(path, "rb") as f:
+        b64 = base64.b64encode(f.read()).decode("ascii")
+    return (
+        f'  <image x="{x:.1f}" y="{y:.1f}" width="{width}" height="{height}" '
+        f'preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,{b64}"/>'
+    )
 
 
 def _fetch_text(url, timeout=20):
@@ -407,6 +420,11 @@ def update_readme_asset_paths(rev):
         rf"./assets/live/{rev}/\1",
         updated,
     )
+    updated = re.sub(
+        r"\./assets/(?:live/[0-9a-f]+/)?(cert-[a-z0-9-]+-(?:light|dark)\.svg)(?:\?v=\d+)?",
+        rf"./assets/live/{rev}/\1",
+        updated,
+    )
 
     if updated != text:
         with open(README_PATH, "w", encoding="utf-8", newline="\n") as f:
@@ -593,6 +611,32 @@ def _card_icon_centerline(_t):
     )
 
 
+def _card_icon_cad2gis(_t):
+    return (
+        '<g transform="translate(14, 21) scale(0.90625)">'
+        '<g fill="none" stroke="#b6c0cb" stroke-linecap="round" stroke-linejoin="round">'
+        '<path d="M9 32 V9 H32" stroke-width="4.4"/>'
+        '<path d="M9 20.5 H20.5 V9" stroke-width="3.2"/>'
+        '<path d="M10 40 V52 Q10 55 13 55 H22" stroke-width="4.4"/>'
+        '</g>'
+        '<g fill="#b6c0cb">'
+        '<rect x="5.9" y="5.9" width="6.2" height="6.2" rx="1.2"/>'
+        '<rect x="28.9" y="5.9" width="6.2" height="6.2" rx="1.2"/>'
+        '<rect x="5.9" y="28.9" width="6.2" height="6.2" rx="1.2"/>'
+        '<rect x="17.4" y="17.4" width="6.2" height="6.2" rx="1.2"/>'
+        '</g>'
+        '<path d="M40 12 H46.5 Q52 12 52 17.5 V23.5 M47.5 19.5 L52 24.5 L56.5 19.5" fill="none" stroke="#fa1228" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>'
+        '<polygon points="30,49 38,31 54.5,37 50,54.5" fill="#fa1228" fill-opacity="0.2" stroke="#fa1228" stroke-width="4.2" stroke-linejoin="round"/>'
+        '<g fill="#fa1228">'
+        '<circle cx="30" cy="49" r="4"/>'
+        '<circle cx="38" cy="31" r="4"/>'
+        '<circle cx="54.5" cy="37" r="4"/>'
+        '<circle cx="50" cy="54.5" r="4"/>'
+        '</g>'
+        '</g>'
+    )
+
+
 CARDS = [
     {
         "slug": "raster-optimizer",
@@ -715,6 +759,21 @@ CARDS = [
         "platforms": ["QGIS"],
         "icon": _card_icon_basemap,
     },
+    {
+        "slug": "cad2gis",
+        "repo": "CAD2GIS",
+        "icon_path": "cad2gis/icon.svg",
+        "qgis_pkg": "cad2gis",
+        "qgis_name": "CAD2GIS",
+        "icon_box": (14, 21, 58),
+        "title": "CAD2GIS",
+        "lines": [
+            "DWG & DXF to styled GIS layers",
+            "with unit checks & text data.",
+        ],
+        "platforms": ["QGIS"],
+        "icon": _card_icon_cad2gis,
+    },
 ]
 
 
@@ -763,6 +822,35 @@ def render_qgis_cta(theme_name, total_downloads=0):
         "  </g>",
         f'  <text x="32" y="19.2" fill="{t["btn_text"]}" font-family="{FONT}" font-size="12" font-weight="500">QGIS Plugins</text>',
         *extra,
+        "</svg>\n",
+    ])
+
+
+def render_cert_badge_svg(theme_name, kind):
+    t = THEMES[theme_name]
+    w, h = 256, 58
+    if kind == "arcgis-pro":
+        aria = "Esri Certified ArcGIS Pro Associate 2025"
+        img = _embed_badge_png("arcgis-pro-associate-2025.png", 9, 6, 46, 46)
+        tx = 63
+        title = "ArcGIS Pro Associate 2025"
+        subtitle = "Esri Technical Certification"
+    elif kind == "gisp":
+        aria = "GISP® — Certified GIS Professional (GISCI)"
+        fn = "gisp-dark.png" if theme_name == "dark" else "gisp-light.png"
+        img = _embed_badge_png(fn, 12, 5, 38, 48)
+        tx = 60
+        title = "GISP®"
+        subtitle = "Certified GIS Professional · GISCI"
+    else:
+        raise ValueError(f"Unknown cert badge kind: {kind}")
+
+    return "\n".join([
+        f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{w}" height="{h}" viewBox="0 0 {w} {h}" fill="none" role="img" aria-label="{escape(aria)}">',
+        f'  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10" fill="{t["btn_bg"]}" stroke="{t["btn_border"]}" stroke-width="1"/>',
+        img,
+        f'  <text x="{tx}" y="26" fill="{t["title"]}" font-family="{FONT}" font-size="12.5" font-weight="600">{escape(title)}</text>',
+        f'  <text x="{tx}" y="43" fill="{t["muted"]}" font-family="{FONT}" font-size="11" font-weight="400">{escape(subtitle)}</text>',
         "</svg>\n",
     ])
 
@@ -923,6 +1011,11 @@ def main():
         cta_svg = render_qgis_cta(theme, total_downloads)
         ET.fromstring(cta_svg)
         live_svgs[cta_rel] = cta_svg
+        for kind in ("arcgis-pro", "gisp"):
+            cert_rel = f"cert-{kind}-{theme}.svg"
+            cert_svg = render_cert_badge_svg(theme, kind)
+            ET.fromstring(cert_svg)
+            live_svgs[cert_rel] = cert_svg
         for card in CARDS:
             card_rel = f"cards/{card['slug']}-{theme}.svg"
             card_svg = render_card_svg(card, theme, per_plugin.get(card["slug"]))
