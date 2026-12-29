@@ -18,8 +18,6 @@ I'm **Mustafa Mohammedain, GISP®**, a Geomatics Specialist, focused on **Photog
 
 <p align="left"><a href="https://www.linkedin.com/in/mustafamohammedain/"><img alt="Connect on LinkedIn" src="./assets/cta-linkedin.svg" height="30" /></a><img src="./assets/spacer.svg" width="8" height="1" alt="" /><a href="https://plugins.qgis.org/plugins/author/Mustafa%20Mohammedain/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/live/cbe13f86/cta-qgis-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/live/cbe13f86/cta-qgis-light.svg" /><img alt="QGIS Plugins" src="./assets/live/cbe13f86/cta-qgis-light.svg" height="30" /></picture></a></p>
 
-<p align="left"><a href="https://www.esri.com/training/certification/"><img alt="Esri Certified ArcGIS Pro Associate 2025" src="./assets/badges/arcgis-pro-associate-2025.png" height="72" /></a><img src="./assets/spacer.svg" width="12" height="1" alt="" /><a href="https://www.gisci.org/Already-a-GISP/GISP-Registry"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/gisp-dark.png" /><source media="(prefers-color-scheme: light)" srcset="./assets/badges/gisp-light.png" /><img alt="GISP® — Certified GIS Professional (GISCI)" src="./assets/badges/gisp-light.png" height="72" /></picture></a></p>
-
 <!-- Uncomment once you want the live GitHub summary stats card shown:
 ![GitHub Stats](https://github-profile-summary-cards.vercel.app/api/cards/stats?username=MustafaMohammedain&theme=transparent)
 -->
@@ -47,3 +45,7 @@ I'm **Mustafa Mohammedain, GISP®**, a Geomatics Specialist, focused on **Photog
 <!-- TOOLS_GRID:END -->
 
 <p align="left"><sub><strong>Live Docs &amp; Releases:</strong> <a href="https://mustafamohammedain.github.io/Raster_Optimizer/">Raster Optimizer Docs</a> (<a href="https://mustafamohammedain.github.io/Raster_Optimizer/compare.html">Compare</a>) · <a href="https://mustafamohammedain.github.io/SORT/">SORT Interactive Guide</a> · <a href="https://plugins.qgis.org/plugins/author/Mustafa%20Mohammedain/">QGIS Plugins Repository</a> · <a href="https://plugins.rustgis.app/">RustGIS Plugins</a></sub></p>
+
+### Certifications
+
+<p align="left"><a href="https://www.esri.com/training/certification/"><img alt="Esri Certified ArcGIS Pro Associate 2025" src="./assets/badges/arcgis-pro-associate-2025.png" height="48" /></a><img src="./assets/spacer.svg" width="14" height="1" alt="" /><a href="https://www.gisci.org/Already-a-GISP/GISP-Registry"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/gisp-dark.png" /><source media="(prefers-color-scheme: light)" srcset="./assets/badges/gisp-light.png" /><img alt="GISP® — Certified GIS Professional (GISCI)" src="./assets/badges/gisp-light.png" height="48" /></picture></a></p>
