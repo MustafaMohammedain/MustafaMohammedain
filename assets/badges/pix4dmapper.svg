@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="192" height="192" viewBox="0 0 192 192" role="img" aria-label="PIX4Dmapper Essentials Certified">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="192" height="192" viewBox="0 0 192 192" role="img" aria-label="PIX4Dmapper Certified">
   <defs>
     <path id="p4d_arc" d="M 32,96 A 64,64 0 0,1 160,96"/>
   </defs>
@@ -8,9 +8,8 @@
   <text fill="#00E653" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="2.8">
     <textPath xlink:href="#p4d_arc" href="#p4d_arc" startOffset="50%" text-anchor="middle">CERTIFIED</textPath>
   </text>
-  <g transform="translate(53.76, 41.04) scale(1.28)">
+  <g transform="translate(49.14, 41.56) scale(1.42)">
     <path d="M5 17 H30.5 L24 27.5 H16.8 L24 39.5 L39.5 10.5 H44 L61 48.5 H35.5 L42 38 H48.8 L41.5 23.5 L26 53.5 H21.5 L5 17 Z" fill="#00E653"/>
   </g>
-  <text x="96" y="133" text-anchor="middle" fill="#ffffff" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="18.5" font-weight="700">PIX4Dmapper</text>
-  <text x="96" y="153" text-anchor="middle" fill="#8ee8b0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" letter-spacing="1.6">ESSENTIALS</text>
+  <text x="96" y="141" text-anchor="middle" fill="#ffffff" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="18.5" font-weight="700">PIX4Dmapper</text>
 </svg>
