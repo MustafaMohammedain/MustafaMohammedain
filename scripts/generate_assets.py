@@ -10,7 +10,7 @@ Produces:
   dominant LinkedIn primary button + compact understated QGIS Plugins button.
 - ``assets/cards/<slug>-{light,dark}.svg``: crisp 288x146 transparent-fill cards
   with 58px left-aligned hero logos, platform pills, and QGIS download counts
-  designed for a 3-column layout (9 projects).
+  designed for a 3-column layout (11 projects).
 - ``assets/spacer.svg``: transparent spacer for clean card gutters.
 - Automatically updates the ``<!-- TOOLS_GRID:START -->`` .. ``<!-- TOOLS_GRID:END -->``
   block and live asset revision paths in ``README.md``.
@@ -328,7 +328,8 @@ def sync_qgis_downloads(existing_metrics):
     except (urllib.error.URLError, OSError) as exc:
         print(f"Warning: author page sync failed ({exc})")
 
-    if len(scraped) < len(CARDS):
+    qgis_card_count = sum(1 for c in CARDS if c.get("qgis_pkg") or c.get("qgis_name"))
+    if len(scraped) < qgis_card_count:
         try:
             xml_counts = _parse_qgis_xml_fallback(pkg_to_slug, name_to_slug)
             for slug, count in xml_counts.items():
@@ -619,7 +620,76 @@ def _card_icon_cad2gis(_t):
     )
 
 
+def _card_icon_pointcloud_view(_t):
+    return (
+        '<g transform="translate(14, 21) scale(0.90625)">'
+        '<g fill="none" stroke="#b6c0cb" stroke-width="2.0" stroke-opacity="0.24" stroke-linecap="round">'
+        '<line x1="32" y1="32" x2="32.00" y2="6.20"/>'
+        '<line x1="32" y1="32" x2="9.66" y2="44.90"/>'
+        '<line x1="32" y1="32" x2="54.34" y2="44.90"/>'
+        '</g>'
+        '<g fill="none" stroke="#b6c0cb" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">'
+        '<path d="M25.52 9.94 L32.00 6.20 L38.48 9.94"/>'
+        '<path d="M47.86 15.36 L54.34 19.10 L54.34 26.58"/>'
+        '<path d="M54.34 37.42 L54.34 44.90 L47.86 48.64"/>'
+        '<path d="M38.48 54.06 L32.00 57.80 L25.52 54.06"/>'
+        '<path d="M16.14 48.64 L9.66 44.90 L9.66 37.42"/>'
+        '<path d="M9.66 26.58 L9.66 19.10 L16.14 15.36"/>'
+        '</g>'
+        '<polygon points="32.00,19.80 42.57,25.90 32.00,32.00 21.43,25.90" fill="#fa1228" fill-opacity="0.30"/>'
+        '<polygon points="21.43,25.90 32.00,32.00 32.00,44.20 21.43,38.10" fill="#fa1228" fill-opacity="0.18"/>'
+        '<polygon points="42.57,25.90 42.57,38.10 32.00,44.20 32.00,32.00" fill="#fa1228" fill-opacity="0.09"/>'
+        '<polygon points="32.00,19.80 42.57,25.90 42.57,38.10 32.00,44.20 21.43,38.10 21.43,25.90" fill="none" stroke="#fa1228" stroke-width="2.0" stroke-opacity="0.45" stroke-linejoin="round"/>'
+        '<path d="M21.43 25.90 L32 32 L42.57 25.90 M32 32 L32.00 44.20" fill="none" stroke="#fa1228" stroke-width="2.3" stroke-opacity="0.58" stroke-linecap="round" stroke-linejoin="round"/>'
+        '<g fill="#fa1228">'
+        '<circle cx="32.00" cy="19.80" r="2.95" fill-opacity="0.68"/>'
+        '<circle cx="42.57" cy="25.90" r="3.15" fill-opacity="0.86"/>'
+        '<circle cx="21.43" cy="25.90" r="3.15" fill-opacity="0.86"/>'
+        '<circle cx="42.57" cy="38.10" r="3.05" fill-opacity="0.80"/>'
+        '<circle cx="21.43" cy="38.10" r="3.05" fill-opacity="0.80"/>'
+        '<circle cx="32.00" cy="44.20" r="3.3"/>'
+        '<circle cx="32.00" cy="32.00" r="3.85"/>'
+        '</g>'
+        '</g>'
+    )
+
+
+def _card_icon_copc_converter(_t):
+    return (
+        '<g transform="translate(14, 21) scale(0.90625)">'
+        '<g fill="#b6c0cb">'
+        '<circle cx="11.5" cy="17.5" r="3.2"/>'
+        '<circle cx="20.5" cy="14" r="2.5" fill-opacity="0.58"/>'
+        '<circle cx="8" cy="28.5" r="2.6" fill-opacity="0.65"/>'
+        '<circle cx="17" cy="27" r="3.5"/>'
+        '<circle cx="11.5" cy="39.5" r="3.3" fill-opacity="0.86"/>'
+        '<circle cx="21" cy="38" r="2.5" fill-opacity="0.58"/>'
+        '<circle cx="8.5" cy="49.5" r="2.4" fill-opacity="0.52"/>'
+        '<circle cx="18" cy="49" r="3.1"/>'
+        '</g>'
+        '<path d="M24 32 H29.5 M26.7 28.4 L30.3 32 L26.7 35.6" fill="none" stroke="#fa1228" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>'
+        '<polygon points="44.5,17 56.5,24 56.5,38 44.5,45 32.5,38 32.5,24" fill="#fa1228" fill-opacity="0.16" stroke="#fa1228" stroke-width="3.6" stroke-linejoin="round"/>'
+        '<path d="M32.5 24 L44.5 31 L56.5 24 M44.5 31 V45" fill="none" stroke="#fa1228" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>'
+        '<polygon points="44.5,24 50.5,27.5 50.5,34.5 44.5,38 38.5,34.5 38.5,27.5" fill="#fa1228"/>'
+        '<circle cx="44.5" cy="31" r="2.1" fill="#ffffff"/>'
+        '</g>'
+    )
+
+
 CARDS = [
+    {
+        "slug": "pointcloud-view",
+        "repo": "PointCloud-View",
+        "icon_path": "assets/icon.svg",
+        "icon_box": (14, 21, 58),
+        "title": "PointCloud View",
+        "lines": [
+            "Native Rust viewer for COPC,",
+            "Potree, LAS/LAZ, E57 & PLY.",
+        ],
+        "platforms": ["Desktop"],
+        "icon": _card_icon_pointcloud_view,
+    },
     {
         "slug": "raster-optimizer",
         "repo": "Raster_Optimizer",
@@ -634,6 +704,34 @@ CARDS = [
         ],
         "platforms": ["Desktop", "QGIS", "RustGIS"],
         "icon": _card_icon_raster_optimizer,
+    },
+    {
+        "slug": "copc-converter",
+        "repo": "COPC-Converter",
+        "icon_path": "icon.svg",
+        "icon_box": (14, 21, 58),
+        "title": "COPC Converter",
+        "lines": [
+            "Batch LAS/LAZ to COPC with AOI",
+            "clipping & out-of-core builds.",
+        ],
+        "platforms": ["Desktop"],
+        "icon": _card_icon_copc_converter,
+    },
+    {
+        "slug": "cad2gis",
+        "repo": "CAD2GIS",
+        "icon_path": "cad2gis/icon.svg",
+        "qgis_pkg": "cad2gis",
+        "qgis_name": "CAD2GIS",
+        "icon_box": (14, 21, 58),
+        "title": "CAD2GIS",
+        "lines": [
+            "DWG & DXF to styled GIS layers",
+            "with unit checks & text data.",
+        ],
+        "platforms": ["QGIS"],
+        "icon": _card_icon_cad2gis,
     },
     {
         "slug": "aerial-survey-flight-planner",
@@ -667,21 +765,6 @@ CARDS = [
         "icon": _card_icon_sort,
     },
     {
-        "slug": "centerline",
-        "repo": "Centerline",
-        "icon_path": "qgis_plugin/centerline_extractor/icon.svg",
-        "qgis_pkg": "centerline_extractor",
-        "qgis_name": "Centerline",
-        "icon_box": (14, 21, 58),
-        "title": "Centerline",
-        "lines": [
-            "Extract connected centerlines",
-            "from polygons + junction repair.",
-        ],
-        "platforms": ["QGIS"],
-        "icon": _card_icon_centerline,
-    },
-    {
         "slug": "divide-polygon",
         "repo": "Divide-Polygon",
         "icon_path": "qgis_plugin/divide_polygon/icon.svg",
@@ -697,19 +780,19 @@ CARDS = [
         "icon": _card_icon_divide_polygon,
     },
     {
-        "slug": "dms-dd-converter",
-        "repo": "DMS-DD-Converter",
-        "icon_path": "qgis_plugin/dms_dd_converter/icon.svg",
-        "qgis_pkg": "dms_dd_converter",
-        "qgis_name": "DMS-DD Converter",
+        "slug": "centerline",
+        "repo": "Centerline",
+        "icon_path": "qgis_plugin/centerline_extractor/icon.svg",
+        "qgis_pkg": "centerline_extractor",
+        "qgis_name": "Centerline",
         "icon_box": (14, 21, 58),
-        "title": "DMS-DD Converter",
+        "title": "Centerline",
         "lines": [
-            "Exact DMS, DDM & DD converter",
-            "for QGIS dock, Processing & app.",
+            "Extract connected centerlines",
+            "from polygons + junction repair.",
         ],
-        "platforms": ["Desktop", "QGIS"],
-        "icon": _card_icon_dms_converter,
+        "platforms": ["QGIS"],
+        "icon": _card_icon_centerline,
     },
     {
         "slug": "raster-shifter",
@@ -727,6 +810,21 @@ CARDS = [
         "icon": _card_icon_raster_shifter,
     },
     {
+        "slug": "dms-dd-converter",
+        "repo": "DMS-DD-Converter",
+        "icon_path": "qgis_plugin/dms_dd_converter/icon.svg",
+        "qgis_pkg": "dms_dd_converter",
+        "qgis_name": "DMS-DD Converter",
+        "icon_box": (14, 21, 58),
+        "title": "DMS-DD Converter",
+        "lines": [
+            "Exact DMS, DDM & DD converter",
+            "for QGIS dock, Processing & app.",
+        ],
+        "platforms": ["Desktop", "QGIS"],
+        "icon": _card_icon_dms_converter,
+    },
+    {
         "slug": "basemap",
         "repo": "BASEMAP",
         "icon_path": "basemap/icons/basemap.svg",
@@ -740,21 +838,6 @@ CARDS = [
         ],
         "platforms": ["QGIS"],
         "icon": _card_icon_basemap,
-    },
-    {
-        "slug": "cad2gis",
-        "repo": "CAD2GIS",
-        "icon_path": "cad2gis/icon.svg",
-        "qgis_pkg": "cad2gis",
-        "qgis_name": "CAD2GIS",
-        "icon_box": (14, 21, 58),
-        "title": "CAD2GIS",
-        "lines": [
-            "DWG & DXF to styled GIS layers",
-            "with unit checks & text data.",
-        ],
-        "platforms": ["QGIS"],
-        "icon": _card_icon_cad2gis,
     },
 ]
 

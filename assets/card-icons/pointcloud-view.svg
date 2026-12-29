@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="PointCloud View">
+  <title>PointCloud View</title>
+  <g fill="none" stroke="#b6c0cb" stroke-width="2.0" stroke-opacity="0.24" stroke-linecap="round">
+    <line x1="32" y1="32" x2="32.00" y2="6.20"/>
+    <line x1="32" y1="32" x2="9.66" y2="44.90"/>
+    <line x1="32" y1="32" x2="54.34" y2="44.90"/>
+  </g>
+  <g fill="none" stroke="#b6c0cb" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M25.52 9.94 L32.00 6.20 L38.48 9.94"/>
+    <path d="M47.86 15.36 L54.34 19.10 L54.34 26.58"/>
+    <path d="M54.34 37.42 L54.34 44.90 L47.86 48.64"/>
+    <path d="M38.48 54.06 L32.00 57.80 L25.52 54.06"/>
+    <path d="M16.14 48.64 L9.66 44.90 L9.66 37.42"/>
+    <path d="M9.66 26.58 L9.66 19.10 L16.14 15.36"/>
+  </g>
+  <polygon points="32.00,19.80 42.57,25.90 32.00,32.00 21.43,25.90" fill="#fa1228" fill-opacity="0.30"/>
+  <polygon points="21.43,25.90 32.00,32.00 32.00,44.20 21.43,38.10" fill="#fa1228" fill-opacity="0.18"/>
+  <polygon points="42.57,25.90 42.57,38.10 32.00,44.20 32.00,32.00" fill="#fa1228" fill-opacity="0.09"/>
+  <polygon points="32.00,19.80 42.57,25.90 42.57,38.10 32.00,44.20 21.43,38.10 21.43,25.90" fill="none" stroke="#fa1228" stroke-width="2.0" stroke-opacity="0.45" stroke-linejoin="round"/>
+  <path d="M21.43 25.90 L32 32 L42.57 25.90 M32 32 L32.00 44.20" fill="none" stroke="#fa1228" stroke-width="2.3" stroke-opacity="0.58" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#fa1228">
+    <circle cx="32.00" cy="19.80" r="2.95" fill-opacity="0.68"/>
+    <circle cx="42.57" cy="25.90" r="3.15" fill-opacity="0.86"/>
+    <circle cx="21.43" cy="25.90" r="3.15" fill-opacity="0.86"/>
+    <circle cx="42.57" cy="38.10" r="3.05" fill-opacity="0.80"/>
+    <circle cx="21.43" cy="38.10" r="3.05" fill-opacity="0.80"/>
+    <circle cx="32.00" cy="44.20" r="3.3"/>
+    <circle cx="32.00" cy="32.00" r="3.85"/>
+  </g>
+</svg>
